@@ -125,6 +125,6 @@ npx vercel --prod
 
 ## Content sources
 
-Project information comes from each repository's README and documentation. Screenshots were captured from the live deployments; Cohivra's were taken from its web app running locally with sample data, because it has no public deployment. No statistics, outcomes or testimonials are invented.
+Project information comes from each repository's README and documentation. Only projects with a live deployment are featured (TANAW, Promise, Whisk & Reverie); screenshots were captured from those deployments. No statistics, outcomes or testimonials are invented.
 
 © Regine Javier. All rights reserved.

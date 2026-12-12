@@ -87,7 +87,7 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
             </ul>
           ) : (
             <p className="px-6 py-8 text-sm text-muted">
-              All of my current public software projects are featured above. New public repositories will appear here automatically.
+              No other repositories to show right now. New public repositories will appear here automatically, and the full list is on my GitHub profile.
             </p>
           )}
         </div>

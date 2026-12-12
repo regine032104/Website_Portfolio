@@ -10,6 +10,8 @@ import { cn } from "@/lib/cn";
 export function Projects({ meta = {}, children }: { meta?: Record<string, RepoMeta>; children?: React.ReactNode }) {
   const [filter, setFilter] = useState("All");
   const list = filter === "All" ? projects : projects.filter((p) => p.filters.includes(filter));
+  const regularCount = filter === "All" ? list.length - 1 : list.length;
+  const threeCols = regularCount >= 3;
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative border-b border-line py-24 md:py-32">
@@ -55,7 +57,8 @@ export function Projects({ meta = {}, children }: { meta?: Record<string, RepoMe
           {filter === "All" ? "" : ` in ${filter}`}.
         </p>
 
-        <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* Three columns only when there are enough regular cards to fill a row; otherwise two, so no gap is left. */}
+        <motion.div layout className={cn("grid gap-5 md:grid-cols-2", threeCols && "lg:grid-cols-3")}>
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => {
               const featured = filter === "All" && i === 0;
@@ -67,7 +70,7 @@ export function Projects({ meta = {}, children }: { meta?: Record<string, RepoMe
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={featured ? "md:col-span-2 lg:col-span-3" : undefined}
+                  className={featured ? cn("md:col-span-2", threeCols && "lg:col-span-3") : undefined}
                 >
                   <ProjectCard project={p} meta={meta[p.repoName]} featured={featured} />
                 </motion.div>

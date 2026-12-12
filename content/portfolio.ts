@@ -212,14 +212,10 @@ export const projectTechnologies: SkillItem[] = [
   { name: "Laravel", icon: "laravel" },
   { name: "FastAPI", icon: "fastapi" },
   { name: "Electron", icon: "electron" },
-  { name: "Next.js", icon: "nextdotjs" },
-  { name: "React Native", icon: "react" },
-  { name: "Expo", icon: "expo" },
   { name: "Node.js", icon: "nodedotjs" },
   { name: "MySQL", icon: "mysql" },
   { name: "PostgreSQL", icon: "postgresql" },
   { name: "SQLite", icon: "sqlite" },
-  { name: "Supabase", icon: "supabase" },
   { name: "Docker", icon: "docker" },
   { name: "OpenCV", icon: "opencv" },
   { name: "YOLO11", icon: "ultralytics" },
@@ -551,82 +547,9 @@ export const projects: Project[] = [
     ],
     accent: "#7a2e45",
   },
-  {
-    slug: "cohivra",
-    number: "04",
-    name: "Cohivra",
-    shortName: "Cohivra",
-    category: "Personal Software Development Project",
-    filters: ["Personal", "Web & Mobile"],
-    type: "Project Management and Productivity Application",
-    repo: "https://github.com/regine032104/Project-Management-Tool",
-    repoName: "Project-Management-Tool",
-    summary:
-      "A web and mobile workspace that keeps projects, tasks, screenshot tickets, documents, meetings, minutes and recordings together.",
-    overview: [
-      "Cohivra is a web and mobile project management application designed to organize project activities, tasks, issue tickets, documents, meetings, audio recordings, and development feedback in one workspace.",
-      "The application combines project management, documentation, quality assurance, and productivity features to support organized development workflows.",
-    ],
-    purpose:
-      "Keep the everyday material of a development project — tasks, issue tickets, documents, meetings and recordings — in one personal workspace on the web and on a phone.",
-    problem:
-      "Project work is often spread across separate tools for tasks, bug reports, documents and meeting notes, which makes development feedback hard to keep organized.",
-    solution:
-      "A Next.js web app and a React Native (Expo) app that share design tokens, business rules and a Word-style editor. Work is saved on the device without sign-in, with backup files for moving work and an optional online mode using Supabase.",
-    features: [
-      "Project management",
-      "Task management and tracking",
-      "Screenshot-based issue ticketing",
-      "Issue descriptions and screenshot annotations",
-      "Word-style document editor",
-      "Meeting management",
-      "Minutes of Meeting (MOM)",
-      "Audio recording management",
-      "File and reference management",
-      "Document import and export",
-      "Local data storage and backup",
-      "View-only workspace sharing",
-      "Web and mobile applications",
-      "Optional online mode using Supabase",
-    ],
-    featureDetails: [
-      { title: "Projects and tasks", text: "Status, priority, due date, person and comments; a table with inline editing and a drag-and-drop board on the web." },
-      { title: "Tickets", text: "Issue details and requested changes with pasted screenshots, arrows and numbered markup." },
-      { title: "Word-style editor", text: "Formatting, lists, checklists, tables, pictures, headers and footers, with DOCX, PDF, Markdown and other downloads." },
-      { title: "Meetings and minutes", text: "Agenda, notes and minutes as documents, with action items that become tasks or tickets." },
-      { title: "Recordings", text: "Audio recording with consent, pause and resume, plus typed or pasted transcripts." },
-      { title: "Backup and sharing", text: "One backup file restores on either app; view-only pages share work without an account." },
-    ],
-    technologies: ["Next.js", "TypeScript", "React Native", "Expo", "Supabase"],
-    stack: [
-      { part: "Web", tech: "Next.js app" },
-      { part: "Mobile", tech: "React Native (Expo) app for Android and iOS" },
-      { part: "Shared packages", tech: "Design tokens, types, business rules, data stores and the Word-style editor" },
-      { part: "Optional online mode", tech: "Supabase migrations and access-rule tests" },
-    ],
-    notes: [
-      {
-        title: "Where work is kept",
-        items: [
-          "There is no sign-in in the default mode: the web app saves work in the browser and the phone app saves it on the phone.",
-          "The default local mode does not synchronize data between devices; a backup file moves work between computer and phone.",
-          "An optional online mode with sign-in and sync uses Supabase.",
-        ],
-      },
-    ],
-    images: [
-      desk("/projects/cohivra-home.webp", "Cohivra home dashboard with open tasks, project progress and a calendar (sample data)"),
-      desk("/projects/cohivra-kanban.webp", "Cohivra Kanban board with tasks grouped by status (sample data)"),
-      desk("/projects/cohivra-tasks.webp", "Cohivra project task table with status, priority and due dates (sample data)"),
-      desk("/projects/cohivra-workspace.webp", "Cohivra workspace for meetings and documents"),
-      desk("/projects/cohivra-settings.webp", "Cohivra settings with backup, sharing and appearance options"),
-    ],
-    imageNote: "Screenshots were taken from the web app running locally with sample data.",
-    accent: "#4f46e5",
-  },
 ];
 
-export const projectFilters = ["All", "Academic", "Web Development", "Personal", "E-Commerce", "Web & Mobile"];
+export const projectFilters = ["All", "Academic", "Web Development", "Personal", "E-Commerce"];
 
 export const education = [
   {
@@ -703,6 +626,9 @@ export const contact = {
 
 export const github = {
   username: "regine032104",
-  /** Repositories that never appear in the "More on GitHub" list. */
-  exclude: ["regine032104"],
+  /**
+   * Repositories kept out of the "More on GitHub" list and the activity feed.
+   * Project-Management-Tool (Cohivra) has no public deployment, so it is not shown in the portfolio.
+   */
+  exclude: ["regine032104", "Project-Management-Tool"],
 };

@@ -175,7 +175,7 @@ export async function getGitHubData(): Promise<GitHubData> {
     .sort((a, b) => +new Date(b.pushedAt) - +new Date(a.pushedAt));
 
   const activity: ActivityItem[] = (rawEvents ?? [])
-    .filter((e) => e.public)
+    .filter((e) => e.public && !excluded.has((e.repo.name.split("/")[1] ?? e.repo.name).toLowerCase()))
     .map((e) => {
       const summary = summarize(e);
       return summary ? { id: e.id, type: e.type, repo: e.repo.name, createdAt: e.created_at, summary, url: `https://github.com/${e.repo.name}` } : null;
