@@ -6,6 +6,7 @@ import { projectFilters, projects } from "@/content/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard, type RepoMeta } from "@/components/projects/ProjectCard";
 import { cn } from "@/lib/cn";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function Projects({ meta = {}, children }: { meta?: Record<string, RepoMeta>; children?: React.ReactNode }) {
   const [filter, setFilter] = useState("All");
@@ -72,7 +73,9 @@ export function Projects({ meta = {}, children }: { meta?: Record<string, RepoMe
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className={featured ? cn("md:col-span-2", threeCols && "lg:col-span-3") : undefined}
                 >
-                  <ProjectCard project={p} meta={meta[p.repoName]} featured={featured} />
+                  <Reveal delay={featured ? 0 : (i % 2) * 0.1} y={40} className="h-full">
+                    <ProjectCard project={p} meta={meta[p.repoName]} featured={featured} />
+                  </Reveal>
                 </motion.div>
               );
             })}

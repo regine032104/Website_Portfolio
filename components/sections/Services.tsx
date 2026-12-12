@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/content/portfolio";
 import { DotGlyph } from "@/components/ui/Glyphs";
+import { Reveal } from "@/components/ui/Reveal";
 
 const targets: Record<string, { href: string; label: string }> = {
   pm: { href: "/projects/tanaw", label: "See TANAW, where I lead the project" },
@@ -30,13 +30,9 @@ export function Services() {
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
-            <motion.article
-              key={s.key}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              transition={{ delay: i * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="glass group relative flex min-h-[22rem] flex-col rounded-[22px] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-signal/50"
+            <Reveal key={s.key} delay={i * 0.08} y={36}>
+            <article
+              className="glass group relative flex h-full min-h-[22rem] flex-col rounded-[22px] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-signal/50"
             >
               <span className="font-mono text-[0.65rem] text-muted">{s.code}</span>
               <DotGlyph kind={s.key} className="mt-6 size-14 text-fg transition-transform duration-700 group-hover:scale-110" />
@@ -49,7 +45,8 @@ export function Services() {
               >
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
-            </motion.article>
+            </article>
+            </Reveal>
           ))}
         </div>
       </div>

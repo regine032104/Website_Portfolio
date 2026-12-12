@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import {
   Brain, ClipboardCheck, Clock, Code, Flag, Layers, MessageSquare, Network, PenTool, Puzzle, ScanSearch, Shuffle, Split,
   SquareKanban, SquareTerminal, Users, type LucideIcon,
@@ -48,12 +47,10 @@ export function Skills() {
           {technicalSkills.map((g, i) => {
             const Icon = groupIcons[g.icon] ?? Code;
             return (
-              <motion.div
+              <Reveal
                 key={g.title}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.7 }}
+                delay={(i % 3) * 0.08}
+                y={20}
                 className="group relative border-b border-r border-line p-6 transition-colors duration-500 hover:bg-bg-elev md:p-8"
               >
                 <div className="flex items-center justify-between">
@@ -68,7 +65,7 @@ export function Skills() {
                     <Chip key={it.name} item={it} colored />
                   ))}
                 </ul>
-              </motion.div>
+              </Reveal>
             );
           })}
         </div>

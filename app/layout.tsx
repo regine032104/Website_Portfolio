@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/ui/MotionProvider";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { profile, site } from "@/content/portfolio";
 import { getSiteUrl } from "@/lib/site";
 
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <MotionProvider>
+          <ScrollProgress />
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
