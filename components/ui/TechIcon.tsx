@@ -3,6 +3,7 @@ import {
   siMysql, siNextdotjs, siNodedotjs, siNpm, siOpencv, siPhp, siPostgresql, siPython, siReact, siReactrouter, siRender,
   siSqlite, siSupabase, siTailwindcss, siTidb, siTypescript, siUltralytics, siVercel, siVite, siZap,
 } from "simple-icons";
+import type { CSSProperties } from "react";
 import { Code2, Database, Wrench } from "lucide-react";
 
 type SimpleIcon = { title: string; path: string; hex: string };
@@ -16,16 +17,54 @@ const icons: Record<string, SimpleIcon> = {
   vite: siVite, zap: siZap,
 };
 
-/** Monochrome brand logo (Simple Icons, CC0). Falls back to a neutral icon when no logo exists. */
-export function TechIcon({ name, className = "size-4" }: { name?: string; className?: string }) {
+function luminance(hex: string) {
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function saturation(hex: string) {
+  const v = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return (Math.max(...v) - Math.min(...v)) / 255;
+}
+
+/**
+ * Brand colour adjusted per theme so every logo stays legible:
+ * very light brands are darkened on the light theme; very dark brands are lightened on the dark theme,
+ * and black/grey logos (Next.js, Vercel, GitHub…) follow the text colour there.
+ */
+function brandStyle(hex: string): CSSProperties {
+  const l = luminance(hex);
+  const base = `#${hex}`;
+  const light = l > 0.45 ? `color-mix(in oklab, ${base}, black 30%)` : base;
+  const dark = l >= 0.09 ? base : saturation(hex) < 0.15 ? "var(--fg)" : `color-mix(in oklab, ${base}, white 50%)`;
+  return { "--tc-l": light, "--tc-d": dark } as CSSProperties;
+}
+
+const brandClass = "text-[var(--tc-l)] dark:text-[var(--tc-d)]";
+
+/**
+ * Brand logo (Simple Icons, CC0). Monochrome by default; `colored` paints it in the brand colour.
+ * Falls back to a neutral icon when no logo exists.
+ */
+export function TechIcon({ name, className = "size-4", colored = false }: { name?: string; className?: string; colored?: boolean }) {
   const icon = name ? icons[name] : undefined;
   if (!icon) {
-    if (name === "sql") return <Database className={className} aria-hidden strokeWidth={1.5} />;
-    if (name === "vscode") return <Code2 className={className} aria-hidden strokeWidth={1.5} />;
-    return name ? <Wrench className={className} aria-hidden strokeWidth={1.5} /> : null;
+    const cls = colored ? `${className} text-signal` : className;
+    if (name === "sql") return <Database className={cls} aria-hidden strokeWidth={1.75} />;
+    if (name === "vscode") return <Code2 className={cls} aria-hidden strokeWidth={1.75} />;
+    return name ? <Wrench className={cls} aria-hidden strokeWidth={1.75} /> : null;
   }
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={colored ? `${className} ${brandClass}` : className}
+      style={colored ? brandStyle(icon.hex) : undefined}
+      aria-hidden
+    >
       <path d={icon.path} />
     </svg>
   );

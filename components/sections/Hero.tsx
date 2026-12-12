@@ -115,15 +115,16 @@ export function Hero({ publicRepos }: { publicRepos: number | null }) {
                 fill
                 priority
                 sizes="(min-width: 1024px) 28rem, 90vw"
+                quality={90}
                 className="object-cover object-[50%_30%]"
               />
               {/* Rim-light treatment: keeps the face natural and tints the backdrop, like the reference's red edge light */}
               <div
                 className="absolute inset-0 mix-blend-multiply"
-                style={{ background: "radial-gradient(70% 62% at 50% 38%, #fff 0%, #fff 34%, var(--portrait-edge) 100%)" }}
+                style={{ background: "radial-gradient(80% 70% at 50% 40%, #fff 0%, #fff 48%, var(--portrait-edge) 110%)" }}
                 aria-hidden
               />
-              <div className="absolute inset-0 hidden mix-blend-multiply dark:block" style={{ background: "linear-gradient(115deg, transparent 40%, rgb(255 61 48 / 0.55) 100%)" }} aria-hidden />
+              <div className="absolute inset-0 hidden mix-blend-multiply dark:block" style={{ background: "linear-gradient(115deg, transparent 58%, rgb(255 61 48 / 0.45) 100%)" }} aria-hidden />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/90 to-transparent" aria-hidden />
               <div className="pointer-events-none absolute inset-x-0 top-0 h-24 animate-scan bg-gradient-to-b from-transparent via-white/10 to-transparent" aria-hidden />
 

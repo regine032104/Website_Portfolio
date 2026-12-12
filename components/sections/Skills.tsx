@@ -18,10 +18,10 @@ const softIcons: Record<string, LucideIcon> = {
   shuffle: Shuffle, scan: ScanSearch, split: Split,
 };
 
-function Chip({ item }: { item: SkillItem }) {
+function Chip({ item, colored = false }: { item: SkillItem; colored?: boolean }) {
   return (
     <li className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/40 px-3 py-1.5 text-[0.8rem] text-fg-soft transition-colors hover:border-signal/60 hover:text-fg">
-      {item.icon ? <TechIcon name={item.icon} className="size-3.5 shrink-0" /> : <span className="size-1 rounded-full bg-signal" aria-hidden />}
+      {item.icon ? <TechIcon name={item.icon} colored={colored} className={colored ? "size-4 shrink-0" : "size-3.5 shrink-0"} /> : <span className="size-1 rounded-full bg-signal" aria-hidden />}
       {item.name}
     </li>
   );
@@ -107,7 +107,7 @@ export function Skills() {
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {projectTechnologies.map((t) => (
-                <Chip key={t.name} item={t} />
+                <Chip key={t.name} item={t} colored />
               ))}
             </ul>
           </div>
@@ -116,7 +116,7 @@ export function Skills() {
               <p className="eyebrow">Deployment platforms &amp; services</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {deploymentPlatforms.map((t) => (
-                  <Chip key={t.name} item={t} />
+                  <Chip key={t.name} item={t} colored />
                 ))}
               </ul>
             </div>
@@ -124,7 +124,7 @@ export function Skills() {
               <p className="eyebrow">MCP integrations</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {mcpIntegrations.map((t) => (
-                  <Chip key={t.name} item={t} />
+                  <Chip key={t.name} item={t} colored />
                 ))}
               </ul>
             </div>
