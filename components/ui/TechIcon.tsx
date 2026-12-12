@@ -54,7 +54,13 @@ export function TechIcon({ name, className = "size-4", colored = false }: { name
   if (!icon) {
     const cls = colored ? `${className} text-signal` : className;
     if (name === "sql") return <Database className={cls} aria-hidden strokeWidth={1.75} />;
-    if (name === "vscode") return <Code2 className={cls} aria-hidden strokeWidth={1.75} />;
+    // VS Code has no Simple Icons logo; tint the generic code icon in VS Code blue.
+    if (name === "vscode")
+      return colored ? (
+        <Code2 className={`${className} ${brandClass}`} style={brandStyle("007ACC")} aria-hidden strokeWidth={2} />
+      ) : (
+        <Code2 className={className} aria-hidden strokeWidth={1.75} />
+      );
     return name ? <Wrench className={cls} aria-hidden strokeWidth={1.75} /> : null;
   }
   return (

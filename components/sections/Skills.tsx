@@ -65,7 +65,7 @@ export function Skills() {
                 <h3 className="mt-6 font-display text-xl uppercase tracking-tight">{g.title}</h3>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {g.items.map((it) => (
-                    <Chip key={it.name} item={it} />
+                    <Chip key={it.name} item={it} colored />
                   ))}
                 </ul>
               </motion.div>
