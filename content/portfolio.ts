@@ -87,12 +87,11 @@ export const about = {
 
 export type ServiceKey = "pm" | "qa" | "uiux" | "frontend";
 
-export const services: { key: ServiceKey; code: string; title: string; verb: string; description: string }[] = [
+export const services: { key: ServiceKey; code: string; title: string; description: string }[] = [
   {
     key: "pm",
     code: "01",
     title: "IT Project Management",
-    verb: "Plan",
     description:
       "Project planning, task delegation, team coordination, progress monitoring, requirements gathering, stakeholder communication, and project documentation.",
   },
@@ -100,7 +99,6 @@ export const services: { key: ServiceKey; code: string; title: string; verb: str
     key: "qa",
     code: "02",
     title: "Quality Assurance (QA)",
-    verb: "Test",
     description:
       "Testing system functionality, identifying software issues, reviewing user flows, evaluating usability, and helping improve software quality.",
   },
@@ -108,7 +106,6 @@ export const services: { key: ServiceKey; code: string; title: string; verb: str
     key: "uiux",
     code: "03",
     title: "UI/UX Design",
-    verb: "Design",
     description:
       "Designing visually appealing, responsive, accessible, and user-friendly interfaces with attention to visual hierarchy, usability, and user experience.",
   },
@@ -116,7 +113,6 @@ export const services: { key: ServiceKey; code: string; title: string; verb: str
     key: "frontend",
     code: "04",
     title: "Frontend Development",
-    verb: "Build",
     description:
       "Developing responsive web interfaces, reusable components, and interactive user experiences using modern frontend technologies.",
   },

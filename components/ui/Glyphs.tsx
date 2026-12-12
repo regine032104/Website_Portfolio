@@ -1,50 +1,5 @@
 import type { ServiceKey } from "@/content/portfolio";
 
-/** Thin line glyphs used in the signal grid (reference section 02). */
-export function LineGlyph({ kind, className = "size-16" }: { kind: ServiceKey; className?: string }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
-  switch (kind) {
-    case "pm": // concentric arcs: planning radiating outward
-      return (
-        <svg viewBox="0 0 64 64" className={className} aria-hidden>
-          <circle cx="32" cy="32" r="28" {...common} />
-          <path d="M32 12a20 20 0 0 1 20 20" {...common} />
-          <path d="M32 20a12 12 0 0 1 12 12" {...common} />
-          <circle cx="32" cy="32" r="2" fill="currentColor" />
-          {Array.from({ length: 8 }).map((_, i) => {
-            const a = (Math.PI * 2 * i) / 8 + Math.PI * 0.9;
-            return <circle key={i} cx={32 + Math.cos(a) * 20} cy={32 + Math.sin(a) * 20} r="0.9" fill="currentColor" opacity={0.6} />;
-          })}
-        </svg>
-      );
-    case "qa": // crosshair: inspecting and testing
-      return (
-        <svg viewBox="0 0 64 64" className={className} aria-hidden>
-          {Array.from({ length: 6 }).map((_, i) => {
-            const a = (Math.PI * i) / 6;
-            return <line key={i} x1={32 - Math.cos(a) * 28} y1={32 - Math.sin(a) * 28} x2={32 + Math.cos(a) * 28} y2={32 + Math.sin(a) * 28} {...common} />;
-          })}
-        </svg>
-      );
-    case "uiux": // circle with an orbiting point: interface and interaction
-      return (
-        <svg viewBox="0 0 64 64" className={className} aria-hidden>
-          <circle cx="32" cy="32" r="26" {...common} />
-          <path d="M14 46c6-10 14-14 24-12" {...common} />
-          <circle cx="44" cy="26" r="2.4" fill="currentColor" />
-        </svg>
-      );
-    case "frontend": // brackets: building interfaces in code
-      return (
-        <svg viewBox="0 0 64 64" className={className} aria-hidden>
-          <path d="M22 16 8 32l14 16" {...common} />
-          <path d="M42 16l14 16-14 16" {...common} />
-          <line x1="36" y1="12" x2="28" y2="52" {...common} />
-        </svg>
-      );
-  }
-}
-
 /** Dot-built glyphs used on the glass cards (reference section 03). Chartreuse dots mark the focal point. */
 export function DotGlyph({ kind, className = "size-14" }: { kind: ServiceKey; className?: string }) {
   if (kind === "pm") {
