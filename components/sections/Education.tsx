@@ -32,7 +32,7 @@ export function Education() {
               >
                 <span className={`size-2 rounded-full ${e.current ? "animate-pulse-dot bg-signal" : "bg-muted"}`} />
               </span>
-              <div className="group rounded-[22px] border border-line p-6 transition-colors duration-500 hover:border-line-strong hover:bg-bg-elev md:ml-4 md:p-8">
+              <div className="surface group rounded-[22px] border border-line p-6 transition-colors duration-500 hover:border-line-strong hover:bg-bg-elev md:ml-4 md:p-8">
                 <div className="flex items-start gap-4">
                   <GraduationCap className="mt-1 size-5 shrink-0 text-muted transition-colors group-hover:text-signal" strokeWidth={1.5} aria-hidden />
                   <div>

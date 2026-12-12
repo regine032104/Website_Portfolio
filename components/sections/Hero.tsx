@@ -124,6 +124,7 @@ export function Hero({ publicRepos }: { publicRepos: number | null }) {
                 style={{ background: "radial-gradient(80% 70% at 50% 40%, #fff 0%, #fff 48%, var(--portrait-edge) 110%)" }}
                 aria-hidden
               />
+              <div className="absolute inset-0 mix-blend-multiply dark:hidden" style={{ background: "linear-gradient(115deg, transparent 60%, rgb(229 53 42 / 0.16) 100%)" }} aria-hidden />
               <div className="absolute inset-0 hidden mix-blend-multiply dark:block" style={{ background: "linear-gradient(115deg, transparent 58%, rgb(255 61 48 / 0.45) 100%)" }} aria-hidden />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/90 to-transparent" aria-hidden />
               <div className="pointer-events-none absolute inset-x-0 top-0 h-24 animate-scan bg-gradient-to-b from-transparent via-white/10 to-transparent" aria-hidden />

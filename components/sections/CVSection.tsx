@@ -43,7 +43,7 @@ export function CVSection() {
               The latest version of my curriculum vitae, in its original format. View it full screen, open it in a new tab, or download the PDF.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button type="button" onClick={openViewer} className={cn(buttonBase, "border border-signal text-fg hover:bg-signal hover:text-bg")} aria-haspopup="dialog">
+              <button type="button" onClick={openViewer} className={cn(buttonBase, "btn-signal")} aria-haspopup="dialog">
                 View CV
                 <BtnIcon className="border-signal/60">
                   <Maximize2 className="size-3.5" aria-hidden />

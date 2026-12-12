@@ -5,7 +5,7 @@ type Variant = "signal" | "ghost" | "accent" | "plain";
 
 const styles: Record<Variant, string> = {
   signal:
-    "border border-signal text-fg hover:bg-signal hover:text-bg [&_.btn-icon]:border-signal/60 hover:[&_.btn-icon]:border-bg/40",
+    "btn-signal",
   ghost: "border border-line-strong text-fg hover:border-fg [&_.btn-icon]:border-line-strong",
   accent: "bg-accent text-accent-fg hover:brightness-110 shadow-[0_10px_40px_-10px_var(--accent)]",
   plain: "text-fg hover:text-signal",

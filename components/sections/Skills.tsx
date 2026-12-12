@@ -44,7 +44,7 @@ export function Skills() {
         />
 
         {/* Personal technical skills */}
-        <div className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+        <div className="surface grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
           {technicalSkills.map((g, i) => {
             const Icon = groupIcons[g.icon] ?? Code;
             return (
@@ -86,7 +86,7 @@ export function Skills() {
                 <li
                   key={s.name}
                   tabIndex={0}
-                  className="group flex items-center gap-3 rounded-2xl border border-line p-4 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/60 hover:bg-signal-soft focus-visible:border-signal"
+                  className="surface group flex items-center gap-3 rounded-2xl border border-line p-4 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/60 hover:bg-signal-soft focus-visible:border-signal"
                 >
                   <Icon className="size-4 shrink-0 text-muted transition-colors group-hover:text-signal group-focus-visible:text-signal" strokeWidth={1.5} aria-hidden />
                   <span className="text-sm">{s.name}</span>
@@ -98,7 +98,7 @@ export function Skills() {
 
         {/* Technologies across projects — clearly separated from personal skills */}
         <Reveal className="mt-20 grid gap-6 lg:grid-cols-3">
-          <div className="rounded-[22px] border border-dashed border-line-strong p-6 md:p-8 lg:col-span-2">
+          <div className="surface rounded-[22px] border border-dashed border-line-strong p-6 md:p-8 lg:col-span-2">
             <p className="eyebrow">Project exposure</p>
             <h3 className="mt-3 font-display text-2xl uppercase tracking-tight">Technologies used across my projects</h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
@@ -112,7 +112,7 @@ export function Skills() {
             </ul>
           </div>
           <div className="grid gap-6">
-            <div className="rounded-[22px] border border-line p-6">
+            <div className="surface rounded-[22px] border border-line p-6">
               <p className="eyebrow">Deployment platforms &amp; services</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {deploymentPlatforms.map((t) => (
@@ -120,7 +120,7 @@ export function Skills() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-[22px] border border-line p-6">
+            <div className="surface rounded-[22px] border border-line p-6">
               <p className="eyebrow">MCP integrations</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {mcpIntegrations.map((t) => (

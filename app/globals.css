@@ -7,24 +7,39 @@
    Dark mode follows the reference: near-black canvas, hairline grid,
    signal red for primary actions, chartreuse for outlines/highlights.
 ------------------------------------------------------------------- */
+/* Light mode: "paper & ink". Warm paper canvas, white raised cards with soft
+   layered shadows, ink-black primary buttons with a chartreuse chip, and a
+   fresh lime ink (readable on paper) in place of the dark theme's chartreuse. */
 :root {
-  --bg: #f2f1ec;
-  --bg-elev: #fbfaf7;
-  --bg-sunken: #e9e8e2;
-  --fg: #0c0c0d;
-  --fg-soft: #2a2a2e;
-  --muted: #5b5b62;
-  --line: rgb(12 12 13 / 0.12);
-  --line-strong: rgb(12 12 13 / 0.24);
-  --accent: #e23a2e;
-  --accent-ink: #b8231a;
+  --bg: #f3f2ee;
+  --bg-elev: #ffffff;
+  --bg-sunken: #eae9e4;
+  --fg: #0d0d0f;
+  --fg-soft: #26262b;
+  --muted: #55555d;
+  --line: rgb(13 13 15 / 0.1);
+  --line-strong: rgb(13 13 15 / 0.2);
+  --accent: #e5352a;
+  --accent-ink: #b5241b;
   --accent-fg: #ffffff;
-  --signal: #5c6b00;
-  --signal-soft: rgb(92 107 0 / 0.12);
-  --glass: rgb(255 255 255 / 0.55);
-  --glass-line: rgb(12 12 13 / 0.1);
-  --shadow: 0 30px 60px -30px rgb(12 12 13 / 0.25);
-  --portrait-edge: #d8cfc8;
+  --signal: #4a7300;
+  --signal-soft: rgb(74 115 0 / 0.09);
+  --signal-fill: #d6ef3f;
+  --glass: rgb(255 255 255 / 0.68);
+  --glass-line: rgb(255 255 255 / 0.9);
+  --shadow: 0 2px 4px rgb(13 13 15 / 0.03), 0 28px 56px -28px rgb(13 13 15 / 0.28);
+  --surface: #ffffff;
+  --surface-shadow: 0 1px 2px rgb(13 13 15 / 0.04), 0 10px 28px -16px rgb(13 13 15 / 0.14);
+  --portrait-edge: #e8d2ca;
+
+  --btn-signal-border: var(--fg);
+  --btn-signal-bg: var(--fg);
+  --btn-signal-fg: var(--bg);
+  --btn-signal-hover-bg: var(--accent);
+  --btn-signal-hover-fg: #ffffff;
+  --btn-signal-chip-bg: var(--signal-fill);
+  --btn-signal-chip-fg: #0d0d0f;
+  --btn-signal-chip-border: transparent;
   color-scheme: light;
 }
 
@@ -42,10 +57,22 @@
   --accent-fg: #0b0b0c;
   --signal: #e3f264;
   --signal-soft: rgb(227 242 100 / 0.1);
+  --signal-fill: #e3f264;
   --glass: rgb(255 255 255 / 0.035);
   --glass-line: rgb(255 255 255 / 0.12);
   --shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+  --surface: transparent;
+  --surface-shadow: none;
   --portrait-edge: #3a0b08;
+
+  --btn-signal-border: var(--signal);
+  --btn-signal-bg: transparent;
+  --btn-signal-fg: var(--fg);
+  --btn-signal-hover-bg: var(--signal);
+  --btn-signal-hover-fg: var(--bg);
+  --btn-signal-chip-bg: transparent;
+  --btn-signal-chip-fg: currentColor;
+  --btn-signal-chip-border: rgb(227 242 100 / 0.6);
   color-scheme: dark;
 }
 
@@ -63,6 +90,7 @@
   --color-accent-fg: var(--accent-fg);
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
+  --color-signal-fill: var(--signal-fill);
   --color-glass: var(--glass);
   --color-glass-line: var(--glass-line);
 
@@ -169,6 +197,29 @@ body {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
+/* Raised card: white with a soft shadow on paper, transparent hairline card in dark mode. */
+@utility surface {
+  background-color: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+
+/* Primary outline button: ink pill + chartreuse chip in light mode, chartreuse outline in dark mode. */
+@utility btn-signal {
+  border: 1px solid var(--btn-signal-border);
+  background-color: var(--btn-signal-bg);
+  color: var(--btn-signal-fg);
+  &:hover {
+    border-color: var(--btn-signal-hover-bg);
+    background-color: var(--btn-signal-hover-bg);
+    color: var(--btn-signal-hover-fg);
+  }
+  & .btn-icon {
+    border-color: var(--btn-signal-chip-border);
+    background-color: var(--btn-signal-chip-bg);
+    color: var(--btn-signal-chip-fg);
+  }
+}
+
 @utility noise {
   position: relative;
   &::after {
@@ -193,10 +244,14 @@ body {
 }
 :root:not(.dark) .liquid-bg {
   background:
-    radial-gradient(40% 35% at 15% 85%, rgb(226 58 46 / 0.35) 0%, transparent 70%),
-    radial-gradient(35% 30% at 70% 65%, rgb(226 58 46 / 0.22) 0%, transparent 70%),
-    radial-gradient(70% 60% at 90% 90%, rgb(255 255 255 / 0.6) 0%, transparent 60%),
-    conic-gradient(from 210deg at 70% 40%, #e7e5df, #f7f6f2, #dedcd5, #f2f1ec, #e7e5df);
+    radial-gradient(42% 46% at 10% 92%, rgb(229 53 42 / 0.5) 0%, transparent 70%),
+    radial-gradient(34% 34% at 68% 70%, rgb(229 53 42 / 0.28) 0%, transparent 70%),
+    radial-gradient(30% 34% at 92% 8%, rgb(214 239 63 / 0.45) 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 30%, rgb(255 255 255 / 0.75) 0%, transparent 65%),
+    conic-gradient(from 210deg at 70% 40%, #ebe9e3, #f8f7f3, #e3e1da, #f3f2ee, #ebe9e3);
+}
+:root:not(.dark) .glass {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 18px 40px -24px rgb(13 13 15 / 0.25);
 }
 
 /* A thin chartreuse light streak (reference: diagonal yellow line). */

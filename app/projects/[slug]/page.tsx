@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{p.summary}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-signal px-5 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-colors hover:bg-signal hover:text-bg">
+            <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full btn-signal px-5 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-colors">
               <GitHubIcon className="size-4" /> GitHub repository
             </a>
             {p.live ? (
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
         <Block label="03" title="Problem & solution">
           <div className="grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-line p-6">
+            <div className="surface rounded-2xl border border-line p-6">
               <p className="eyebrow text-accent-ink">Problem addressed</p>
               <p className="mt-3 leading-relaxed text-fg-soft">{p.problem}</p>
             </div>
@@ -145,7 +145,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           {p.featureDetails ? (
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {p.featureDetails.map((d) => (
-                <div key={d.title} className="rounded-2xl border border-line p-5 transition-colors hover:border-line-strong hover:bg-bg-elev">
+                <div key={d.title} className="surface rounded-2xl border border-line p-5 transition-colors hover:border-line-strong hover:bg-bg-elev">
                   <p className="font-display text-lg tracking-tight">{d.title}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{d.text}</p>
                 </div>

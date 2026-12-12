@@ -17,7 +17,7 @@ export function ProjectCard({ project, meta, featured = false }: { project: Proj
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-bg-elev transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow)]",
+        "group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-bg-elev shadow-[var(--surface-shadow)] transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow)]",
         featured && "lg:grid lg:grid-cols-[1.35fr_1fr]",
       )}
     >

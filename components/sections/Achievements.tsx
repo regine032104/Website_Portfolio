@@ -30,7 +30,7 @@ export function Achievements() {
         <div className="grid gap-5 md:grid-cols-2">
           {honors.map((h, i) => (
             <Reveal key={h.title} delay={i * 0.08}>
-              <article className="group relative h-full overflow-hidden rounded-[22px] border border-line p-8 transition-all duration-500 hover:-translate-y-1 hover:border-signal/50">
+              <article className="group relative h-full overflow-hidden surface rounded-[22px] border border-line p-8 transition-all duration-500 hover:-translate-y-1 hover:border-signal/50">
                 <div className="absolute -right-16 -top-16 size-48 rounded-full bg-signal/10 blur-3xl transition-opacity duration-700 group-hover:opacity-100 md:opacity-0" aria-hidden />
                 <div className="flex items-start justify-between gap-4">
                   {i === 0 ? <Medal className="size-7 text-signal" strokeWidth={1.4} aria-hidden /> : <Award className="size-7 text-signal" strokeWidth={1.4} aria-hidden />}
@@ -52,7 +52,7 @@ export function Achievements() {
               <button
                 type="button"
                 onClick={() => setOpen(c)}
-                className="group flex h-full w-full flex-col rounded-[22px] border border-line bg-bg-elev p-6 text-left transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow)]"
+                className="group flex h-full w-full flex-col rounded-[22px] border border-line bg-bg-elev p-6 text-left shadow-[var(--surface-shadow)] transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow)]"
                 aria-haspopup="dialog"
               >
                 {/* Certificate "paper" preview — shows the real file when provided */}

@@ -112,10 +112,10 @@ export function Navbar() {
           <a
             href={profile.cv.file}
             download={profile.cv.downloadName}
-            className="hidden items-center gap-3 rounded-full border border-signal py-1.5 pl-4 pr-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-fg transition-colors hover:bg-signal hover:text-bg sm:inline-flex"
+            className="hidden items-center gap-3 rounded-full btn-signal py-1.5 pl-4 pr-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] transition-colors sm:inline-flex"
           >
             Download CV
-            <span className="grid size-6 place-items-center rounded-full border border-current/40">
+            <span className="btn-icon grid size-6 place-items-center rounded-full border">
               <ArrowDownToLine className="size-3.5" aria-hidden />
             </span>
           </a>
@@ -157,7 +157,7 @@ export function Navbar() {
               ))}
             </ul>
             <div className="container-x flex flex-wrap items-center gap-3 pb-10">
-              <a href={profile.cv.file} download={profile.cv.downloadName} className="inline-flex items-center gap-2 rounded-full border border-signal px-4 py-2 font-mono text-xs uppercase tracking-[0.16em]">
+              <a href={profile.cv.file} download={profile.cv.downloadName} className="inline-flex items-center gap-2 rounded-full btn-signal px-4 py-2 font-mono text-xs uppercase tracking-[0.16em]">
                 <ArrowDownToLine className="size-3.5" aria-hidden /> Download CV
               </a>
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="grid size-10 place-items-center rounded-full border border-line-strong">

@@ -22,7 +22,7 @@ const levelClass = ["bg-line", "bg-signal/30", "bg-signal/55", "bg-signal/80", "
 export function GitHubPanel({ data }: { data: GitHubData }) {
   if (!data.ok) {
     return (
-      <div className="mt-16 rounded-[22px] border border-line p-6 text-sm text-muted" role="status">
+      <div className="mt-16 surface rounded-[22px] border border-line p-6 text-sm text-muted" role="status">
         Live GitHub data is unavailable right now. The projects above are always shown, and every repository is on{" "}
         <a className="text-fg underline underline-offset-4 hover:text-signal" href={profile.links.github} target="_blank" rel="noopener noreferrer">
           my GitHub profile
@@ -57,7 +57,7 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         {/* Other public repositories */}
-        <div className="rounded-[22px] border border-line">
+        <div className="surface rounded-[22px] border border-line">
           <div className="flex items-center justify-between border-b border-line px-6 py-4">
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Other public repositories</p>
             {data.publicRepos !== null ? <p className="font-mono text-[0.68rem] text-muted">{data.publicRepos} public in total</p> : null}
@@ -93,7 +93,7 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
         </div>
 
         {/* Public activity */}
-        <div className="rounded-[22px] border border-line">
+        <div className="surface rounded-[22px] border border-line">
           <div className="border-b border-line px-6 py-4">
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Recent public activity</p>
           </div>
@@ -120,7 +120,7 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
       </div>
 
       {data.contributions ? (
-        <div className="mt-5 overflow-x-auto rounded-[22px] border border-line p-6">
+        <div className="mt-5 overflow-x-auto surface rounded-[22px] border border-line p-6">
           <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
             {data.contributions.total} contributions in the last year
           </p>
