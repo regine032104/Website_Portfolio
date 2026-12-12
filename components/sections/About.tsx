@@ -1,12 +1,13 @@
 import Image from "next/image";
-import { Plus, Target } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Plus, Target } from "lucide-react";
 import { about, profile, services } from "@/content/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { LineGlyph } from "@/components/ui/Glyphs";
 
 type Cell =
-  | { kind: "image"; src: string; alt: string }
+  | { kind: "image"; src: string; alt: string; label: string; caption: string; slug: string }
   | { kind: "glyph"; service: (typeof services)[number] }
   | { kind: "blank" };
 
@@ -14,7 +15,7 @@ const svc = (k: string) => services.find((s) => s.key === k)!;
 
 // Reference section 02: a hairline grid mixing images and line glyphs.
 const cells: Cell[] = [
-  { kind: "image", src: "/projects/tanaw-1.webp", alt: "TANAW web portal" },
+  { kind: "image", src: "/projects/tanaw-1.webp", alt: "TANAW LGU web portal sign-in screen", label: "TANAW", caption: "Tourism monitoring", slug: "tanaw" },
   { kind: "blank" },
   { kind: "glyph", service: svc("pm") },
   { kind: "glyph", service: svc("uiux") },
@@ -23,7 +24,7 @@ const cells: Cell[] = [
   { kind: "glyph", service: svc("frontend") },
   { kind: "blank" },
   { kind: "glyph", service: svc("qa") },
-  { kind: "image", src: "/projects/whisk-builder.webp", alt: "Whisk & Reverie cake builder" },
+  { kind: "image", src: "/projects/whisk-1.webp", alt: "Whisk & Reverie storefront home page", label: "Whisk & Reverie", caption: "Cake e-commerce", slug: "whisk-and-reverie" },
 ];
 
 export function About() {
@@ -82,7 +83,28 @@ export function About() {
                 className={`group relative aspect-square border-b border-r border-line ${c.kind === "blank" ? "hidden sm:block" : ""}`}
               >
                 {c.kind === "image" ? (
-                  <Image src={c.src} alt={c.alt} fill sizes="(min-width: 640px) 20vw, 50vw" className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0" />
+                  <Link
+                    href={`/projects/${c.slug}`}
+                    className="flex h-full flex-col justify-between gap-3 p-4 transition-colors duration-500 hover:bg-bg-elev sm:p-5"
+                    aria-label={`${c.label} case study`}
+                  >
+                    <span className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+                      <span className="truncate">{c.label}</span>
+                      <ArrowUpRight className="size-3.5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" aria-hidden />
+                    </span>
+                    {/* Mini browser frame: the whole 16:10 screenshot fits, so nothing is cropped */}
+                    <span className="block overflow-hidden rounded-md border border-line-strong bg-bg-sunken shadow-[var(--shadow)] transition-transform duration-700 group-hover:-translate-y-1">
+                      <span className="flex h-3.5 items-center gap-1 border-b border-line px-2" aria-hidden>
+                        <span className="size-1 rounded-full bg-line-strong" />
+                        <span className="size-1 rounded-full bg-line-strong" />
+                        <span className="size-1 rounded-full bg-line-strong" />
+                      </span>
+                      <span className="relative block aspect-[16/10]">
+                        <Image src={c.src} alt={c.alt} fill sizes="(min-width: 1280px) 15rem, (min-width: 640px) 18vw, 45vw" className="object-cover object-top grayscale transition-all duration-700 group-hover:grayscale-0" />
+                      </span>
+                    </span>
+                    <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">{c.caption}</span>
+                  </Link>
                 ) : c.kind === "glyph" ? (
                   <div className="flex h-full flex-col items-center justify-center gap-4 p-4 text-center transition-colors duration-500 group-hover:bg-signal-soft">
                     <LineGlyph kind={c.service.key} className="size-12 text-fg transition-transform duration-700 group-hover:rotate-[30deg] group-hover:text-signal sm:size-16" />
