@@ -21,6 +21,8 @@ export const profile = {
   heroDescription:
     "I enjoy designing user-friendly interfaces, building responsive websites, testing software, and coordinating projects that turn ideas into practical digital solutions.",
   email: "regineejavier@gmail.com",
+  /** Shown with the owner's permission (given 2026-12-12). */
+  phone: { display: "+63 994 420 6922", href: "tel:+639944206922" },
   photo: "/images/regine-javier.webp",
   availability: "Open to IT internship / OJT opportunities",
   links: {

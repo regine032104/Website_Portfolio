@@ -54,6 +54,7 @@ const personJsonLd = {
   jobTitle: profile.headline,
   description: site.description,
   email: `mailto:${profile.email}`,
+  telephone: profile.phone.href.replace("tel:", ""),
   url: siteUrl,
   image: `${siteUrl}${profile.photo}`,
   address: { "@type": "PostalAddress", addressLocality: "General Mariano Alvarez", addressRegion: "Cavite", addressCountry: "PH" },

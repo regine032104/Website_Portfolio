@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Mail, MapPin } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { contact, profile } from "@/content/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
@@ -139,6 +139,17 @@ export function Contact() {
                 <span>
                   <span className="eyebrow block">Email</span>
                   <span className="text-fg group-hover:text-signal">{profile.email}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={profile.phone.href} className="group inline-flex items-center gap-4">
+                <span className="grid size-11 place-items-center rounded-full border border-line-strong transition-colors group-hover:border-signal group-hover:text-signal">
+                  <Phone className="size-4" strokeWidth={1.6} aria-hidden />
+                </span>
+                <span>
+                  <span className="eyebrow block">Phone</span>
+                  <span className="text-fg group-hover:text-signal">{profile.phone.display}</span>
                 </span>
               </a>
             </li>
