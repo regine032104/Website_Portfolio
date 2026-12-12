@@ -4,6 +4,8 @@
 
 Personal portfolio of **Regine Javier**, BS Information Technology student at the Polytechnic University of the Philippines – San Pedro Campus, focused on IT project management, quality assurance, UI/UX design and frontend development.
 
+[View the live portfolio on Vercel](https://website-portfolio-lac-pi.vercel.app/)
+
 The visual direction is a dark, technical "signal" interface — dot-matrix monogram, hairline grids, glass cards, signal red and chartreuse accents — with a full light mode.
 
 ## Features
