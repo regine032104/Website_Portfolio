@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Dark mode follows the reference: near-black canvas, hairline grid,
+   signal red for primary actions, chartreuse for outlines/highlights.
+------------------------------------------------------------------- */
+:root {
+  --bg: #f2f1ec;
+  --bg-elev: #fbfaf7;
+  --bg-sunken: #e9e8e2;
+  --fg: #0c0c0d;
+  --fg-soft: #2a2a2e;
+  --muted: #5b5b62;
+  --line: rgb(12 12 13 / 0.12);
+  --line-strong: rgb(12 12 13 / 0.24);
+  --accent: #e23a2e;
+  --accent-ink: #b8231a;
+  --accent-fg: #ffffff;
+  --signal: #5c6b00;
+  --signal-soft: rgb(92 107 0 / 0.12);
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-line: rgb(12 12 13 / 0.1);
+  --shadow: 0 30px 60px -30px rgb(12 12 13 / 0.25);
+  --portrait-edge: #d8cfc8;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #070708;
+  --bg-elev: #0e0e10;
+  --bg-sunken: #0a0a0b;
+  --fg: #f4f4f1;
+  --fg-soft: #d9d9d4;
+  --muted: #9a9aa2;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --accent: #ff3d30;
+  --accent-ink: #ff6a5f;
+  --accent-fg: #0b0b0c;
+  --signal: #e3f264;
+  --signal-soft: rgb(227 242 100 / 0.1);
+  --glass: rgb(255 255 255 / 0.035);
+  --glass-line: rgb(255 255 255 / 0.12);
+  --shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+  --portrait-edge: #3a0b08;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-fg: var(--accent-fg);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  --animate-scan: scan 6s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reusable utilities
+------------------------------------------------------------------- */
+@utility container-x {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 80rem) { padding-inline: 2.5rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+@utility hairline-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility noise {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Liquid red/black backdrop inspired by the reference's third section. */
+.liquid-bg {
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgb(255 61 48 / 0.0) 0%, transparent 60%),
+    radial-gradient(45% 40% at 15% 85%, rgb(255 61 48 / 0.7) 0%, transparent 70%),
+    radial-gradient(35% 30% at 70% 65%, rgb(255 61 48 / 0.35) 0%, transparent 70%),
+    radial-gradient(70% 60% at 90% 90%, rgb(255 255 255 / 0.06) 0%, transparent 60%),
+    conic-gradient(from 210deg at 70% 40%, #0b0b0d, #1c1c20, #070708, #26262b, #0b0b0d);
+}
+:root:not(.dark) .liquid-bg {
+  background:
+    radial-gradient(40% 35% at 15% 85%, rgb(226 58 46 / 0.35) 0%, transparent 70%),
+    radial-gradient(35% 30% at 70% 65%, rgb(226 58 46 / 0.22) 0%, transparent 70%),
+    radial-gradient(70% 60% at 90% 90%, rgb(255 255 255 / 0.6) 0%, transparent 60%),
+    conic-gradient(from 210deg at 70% 40%, #e7e5df, #f7f6f2, #dedcd5, #f2f1ec, #e7e5df);
+}
+
+/* A thin chartreuse light streak (reference: diagonal yellow line). */
+.signal-streak {
+  background: linear-gradient(100deg, transparent 0%, transparent 45%, var(--signal) 50%, transparent 55%, transparent 100%);
+  filter: blur(0.5px);
+}
+
+/* Scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }

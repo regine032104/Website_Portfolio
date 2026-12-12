@@ -1,0 +1,102 @@
+import Image from "next/image";
+import { Plus, Target } from "lucide-react";
+import { about, profile, services } from "@/content/portfolio";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
+import { LineGlyph } from "@/components/ui/Glyphs";
+
+type Cell =
+  | { kind: "image"; src: string; alt: string }
+  | { kind: "glyph"; service: (typeof services)[number] }
+  | { kind: "blank" };
+
+const svc = (k: string) => services.find((s) => s.key === k)!;
+
+// Reference section 02: a hairline grid mixing images and line glyphs.
+const cells: Cell[] = [
+  { kind: "image", src: "/projects/tanaw-1.webp", alt: "TANAW web portal" },
+  { kind: "blank" },
+  { kind: "glyph", service: svc("pm") },
+  { kind: "glyph", service: svc("uiux") },
+  { kind: "blank" },
+  { kind: "blank" },
+  { kind: "glyph", service: svc("frontend") },
+  { kind: "blank" },
+  { kind: "glyph", service: svc("qa") },
+  { kind: "image", src: "/projects/whisk-builder.webp", alt: "Whisk & Reverie cake builder" },
+];
+
+export function About() {
+  return (
+    <section id="about" aria-labelledby="about-title" className="relative border-b border-line py-24 md:py-32">
+      <div className="container-x">
+        <SectionHeading
+          index="02"
+          label="About"
+          id="about-title"
+          title={
+            <>
+              {about.title}<span className="text-signal">.</span>
+            </>
+          }
+          aside={profile.tagline}
+        />
+
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal className="space-y-5 text-[1.05rem] leading-relaxed text-fg-soft lg:col-span-7">
+            {about.paragraphs.map((p, i) => (
+              <p key={i} className={i === 0 ? "text-xl leading-relaxed text-fg md:text-2xl md:leading-snug" : "text-muted"}>
+                {p}
+              </p>
+            ))}
+          </Reveal>
+
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <dl className="divide-y divide-line border-y border-line">
+              {about.facts.map((f) => (
+                <div key={f.label} className="flex items-baseline justify-between gap-6 py-4">
+                  <dt className="eyebrow">{f.label}</dt>
+                  <dd className="text-right text-sm text-fg">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="glass mt-8 rounded-2xl p-6">
+              <p className="eyebrow flex items-center gap-2">
+                <Target className="size-3.5 text-signal" aria-hidden /> Career objective
+              </p>
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+                {about.careerObjective.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Signal grid */}
+        <Reveal delay={0.1} className="mt-20">
+          <div className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-5">
+            {cells.map((c, i) => (
+              <div
+                key={i}
+                className={`group relative aspect-square border-b border-r border-line ${c.kind === "blank" ? "hidden sm:block" : ""}`}
+              >
+                {c.kind === "image" ? (
+                  <Image src={c.src} alt={c.alt} fill sizes="(min-width: 640px) 20vw, 50vw" className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0" />
+                ) : c.kind === "glyph" ? (
+                  <div className="flex h-full flex-col items-center justify-center gap-4 p-4 text-center transition-colors duration-500 group-hover:bg-signal-soft">
+                    <LineGlyph kind={c.service.key} className="size-12 text-fg transition-transform duration-700 group-hover:rotate-[30deg] group-hover:text-signal sm:size-16" />
+                    <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted">{c.service.verb}</span>
+                    <span className="sr-only">{c.service.title}</span>
+                  </div>
+                ) : (
+                  <Plus className="absolute left-1/2 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 text-line-strong" strokeWidth={1} aria-hidden />
+                )}
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
