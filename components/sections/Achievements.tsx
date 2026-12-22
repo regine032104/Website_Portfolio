@@ -13,8 +13,8 @@ export function Achievements() {
   const isPdf = open?.file?.toLowerCase().endsWith(".pdf");
 
   return (
-    <section id="achievements" aria-labelledby="achievements-title" className="relative border-b border-line py-24 md:py-32">
-      <div className="container-x">
+    <section id="achievements" aria-labelledby="achievements-title" className="relative border-b border-line">
+      <div className="container-x section-screen">
         <SectionHeading
           index="07"
           label="Recognition"
@@ -30,37 +30,39 @@ export function Achievements() {
         <div className="grid gap-5 md:grid-cols-2">
           {honors.map((h, i) => (
             <Reveal key={h.title} delay={i * 0.08}>
-              <article className="group relative h-full overflow-hidden surface rounded-[22px] border border-line p-8 transition-all duration-500 hover:-translate-y-1 hover:border-signal/50">
+              <article className="group relative h-full overflow-hidden surface rounded-[22px] border border-line p-5 transition-all md:p-8 duration-500 hover:-translate-y-1 hover:border-signal/50">
                 <div className="absolute -right-16 -top-16 size-48 rounded-full bg-signal/10 blur-3xl transition-opacity duration-700 group-hover:opacity-100 md:opacity-0" aria-hidden />
                 <div className="flex items-start justify-between gap-4">
                   {i === 0 ? <Medal className="size-7 text-signal" strokeWidth={1.4} aria-hidden /> : <Award className="size-7 text-signal" strokeWidth={1.4} aria-hidden />}
                   <span className="font-mono text-xs tracking-[0.08em] text-muted">{h.period}</span>
                 </div>
-                <h4 className="mt-10 font-display text-3xl uppercase leading-none tracking-tight">{h.title}</h4>
+                <h4 className="mt-5 font-display text-2xl md:mt-10 md:text-3xl uppercase leading-none tracking-tight">{h.title}</h4>
                 {h.subtitle !== h.title ? <p className="mt-2 text-fg-soft">{h.subtitle}</p> : null}
                 {h.detail ? <p className="mt-1 text-sm text-muted">{h.detail}</p> : null}
-                <p className="mt-6 border-t border-line pt-4 text-sm text-muted">{h.institution}</p>
+                <p className="mt-4 border-t border-line pt-3 md:mt-6 md:pt-4 text-sm text-muted">{h.institution}</p>
               </article>
             </Reveal>
           ))}
         </div>
+      </div>
 
-        <h3 className="eyebrow mb-6 mt-16">Seminars and training</h3>
+      <div id="seminars" className="container-x section-screen">
+        <h3 className="display section-title mb-6 font-light md:mb-8">Seminars and training</h3>
         <div className="grid gap-5 md:grid-cols-2">
           {certificates.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.08}>
               <button
                 type="button"
                 onClick={() => setOpen(c)}
-                className="group flex h-full w-full flex-col rounded-[22px] border border-line bg-bg-elev p-6 text-left shadow-[var(--surface-shadow)] transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow)]"
+                className="surface group flex h-full w-full flex-col rounded-[22px] border border-line p-4 text-left md:p-6 transition-all duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow)] dark:bg-bg-elev"
                 aria-haspopup="dialog"
               >
                 {/* Certificate "paper" preview — shows the real file when provided */}
-                <div className="relative mb-6 grid aspect-[1.414/1] place-items-center overflow-hidden rounded-xl border border-line bg-bg-sunken">
+                <div className="relative mb-4 grid h-20 w-full place-items-center md:h-[clamp(10rem,30svh,21rem)] overflow-hidden rounded-xl border border-line bg-bg-sunken">
                   {c.file && !c.file.endsWith(".pdf") ? (
-                    <Image src={c.file} alt="" fill sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
+                    <Image src={c.file} alt="" fill sizes="(min-width: 768px) 40vw, 90vw" className="object-contain" />
                   ) : (
-                    <div className="flex flex-col items-center gap-3 px-6 text-center">
+                    <div className="flex items-center gap-3 px-6 text-center md:flex-col">
                       <FileBadge className="size-8 text-muted transition-colors group-hover:text-signal" strokeWidth={1.2} aria-hidden />
                       <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">{c.recognition}</span>
                     </div>
@@ -68,9 +70,9 @@ export function Achievements() {
                   <span className="absolute inset-3 rounded-lg border border-dashed border-line" aria-hidden />
                 </div>
                 <p className="font-mono text-xs tracking-[0.08em] text-signal">{c.date}</p>
-                <h4 className="mt-2 font-display text-xl leading-snug tracking-tight">{c.title}</h4>
+                <h4 className="mt-2 font-display text-lg leading-snug md:text-xl tracking-tight">{c.title}</h4>
                 <p className="mt-2 text-sm text-muted">{c.organizer}</p>
-                <span className="mt-auto pt-6 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-fg-soft group-hover:text-signal">
+                <span className="mt-auto pt-3 font-mono md:pt-6 text-[0.65rem] uppercase tracking-[0.14em] text-fg-soft group-hover:text-signal">
                   View details →
                 </span>
               </button>

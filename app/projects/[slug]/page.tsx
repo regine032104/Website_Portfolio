@@ -127,7 +127,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               <p className="eyebrow text-accent-ink">Problem addressed</p>
               <p className="mt-3 leading-relaxed text-fg-soft">{p.problem}</p>
             </div>
-            <div className="rounded-2xl border border-signal/40 bg-signal-soft p-6">
+            <div className="surface rounded-2xl border border-signal/40 bg-signal-soft p-6">
               <p className="eyebrow text-signal">Proposed solution</p>
               <p className="mt-3 leading-relaxed text-fg-soft">{p.solution}</p>
             </div>
@@ -145,7 +145,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           {p.featureDetails ? (
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {p.featureDetails.map((d) => (
-                <div key={d.title} className="surface rounded-2xl border border-line p-5 transition-colors hover:border-line-strong hover:bg-bg-elev">
+                <div key={d.title} className="surface rounded-2xl border border-line p-5 transition-colors hover:border-line-strong hover:bg-surface-hover">
                   <p className="font-display text-lg tracking-tight">{d.title}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{d.text}</p>
                 </div>

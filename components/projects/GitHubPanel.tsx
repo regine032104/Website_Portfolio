@@ -22,7 +22,7 @@ const levelClass = ["bg-line", "bg-signal/30", "bg-signal/55", "bg-signal/80", "
 export function GitHubPanel({ data }: { data: GitHubData }) {
   if (!data.ok) {
     return (
-      <div className="mt-16 surface rounded-[22px] border border-line p-6 text-sm text-muted" role="status">
+      <div id="github" className="my-16 surface rounded-[22px] border border-line p-6 text-sm text-muted" role="status">
         Live GitHub data is unavailable right now. The projects above are always shown, and every repository is on{" "}
         <a className="text-fg underline underline-offset-4 hover:text-signal" href={profile.links.github} target="_blank" rel="noopener noreferrer">
           my GitHub profile
@@ -33,8 +33,8 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
   }
 
   return (
-    <div className="mt-20">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div id="github" className="section-screen">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3 md:mb-8">
         <div>
           <p className="eyebrow flex items-center gap-2">
             <span className="relative inline-flex size-1.5 rounded-full bg-signal">
@@ -55,21 +55,21 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
         </a>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         {/* Other public repositories */}
         <div className="surface rounded-[22px] border border-line">
-          <div className="flex items-center justify-between border-b border-line px-6 py-4">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-6">
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Other public repositories</p>
             {data.publicRepos !== null ? <p className="font-mono text-[0.68rem] text-muted">{data.publicRepos} public in total</p> : null}
           </div>
           {data.others.length ? (
             <ul className="divide-y divide-line">
-              {data.others.slice(0, 6).map((r) => (
+              {data.others.slice(0, 3).map((r) => (
                 <li key={r.name}>
-                  <a href={r.htmlUrl} target="_blank" rel="noopener noreferrer" className="group flex items-start justify-between gap-4 px-6 py-5 transition-colors hover:bg-bg-elev">
+                  <a href={r.htmlUrl} target="_blank" rel="noopener noreferrer" className="group flex items-start justify-between gap-4 px-4 py-3 sm:px-6 transition-colors hover:bg-surface-hover">
                     <div className="min-w-0">
                       <p className="font-display text-lg tracking-tight group-hover:text-signal">{r.name}</p>
-                      {r.description ? <p className="mt-1 line-clamp-2 text-sm text-muted">{r.description}</p> : null}
+                      {r.description ? <p className="mt-1 text-sm text-muted">{r.description}</p> : null}
                       <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted">
                         {r.language ? <span>{r.language}</span> : null}
                         {r.stars > 0 ? (
@@ -94,13 +94,13 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
 
         {/* Public activity */}
         <div className="surface rounded-[22px] border border-line">
-          <div className="border-b border-line px-6 py-4">
+          <div className="border-b border-line px-4 py-3 sm:px-6">
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">Recent public activity</p>
           </div>
           {data.activity.length ? (
-            <ol className="relative px-6 py-5">
-              {data.activity.map((a) => (
-                <li key={a.id} className="relative flex gap-3 pb-5 last:pb-0">
+            <ol className="relative px-4 py-4 sm:px-6">
+              {data.activity.slice(0, 3).map((a) => (
+                <li key={a.id} className="relative flex gap-3 pb-3 last:pb-0">
                   <GitCommitHorizontal className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden />
                   <div className="min-w-0">
                     <a href={a.url} target="_blank" rel="noopener noreferrer" className="text-sm text-fg-soft hover:text-fg">
@@ -116,19 +116,27 @@ export function GitHubPanel({ data }: { data: GitHubData }) {
           ) : (
             <p className="px-6 py-8 text-sm text-muted">No recent public activity to show.</p>
           )}
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 border-t border-line px-4 py-3 text-sm font-medium text-fg hover:text-signal sm:px-6"
+          >
+            View on GitHub <ArrowUpRight className="size-4" aria-hidden />
+          </a>
         </div>
       </div>
 
       {data.contributions ? (
-        <div className="mt-5 overflow-x-auto surface rounded-[22px] border border-line p-6">
-          <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+        <div className="mt-4 surface rounded-[22px] border border-line p-4">
+          <p className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
             {data.contributions.total} contributions in the last year
           </p>
-          <div className="flex gap-[3px]" role="img" aria-label={`GitHub contribution calendar: ${data.contributions.total} contributions in the last year`}>
+          <div className="flex max-w-3xl gap-0.5" role="img" aria-label={`GitHub contribution calendar: ${data.contributions.total} contributions in the last year`}>
             {data.contributions.weeks.map((w, wi) => (
-              <div key={wi} className="flex flex-col gap-[3px]">
+              <div key={wi} className="flex flex-1 flex-col gap-0.5">
                 {w.map((d) => (
-                  <span key={d.date} title={`${d.count} on ${d.date}`} className={`size-2.5 rounded-[2px] ${levelClass[d.level]}`} />
+                  <span key={d.date} title={`${d.count} on ${d.date}`} className={`aspect-square w-full max-w-2.5 rounded-[2px] ${levelClass[d.level]}`} />
                 ))}
               </div>
             ))}

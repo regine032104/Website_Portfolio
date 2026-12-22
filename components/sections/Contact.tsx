@@ -113,24 +113,24 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="liquid-bg noise relative isolate overflow-hidden py-24 md:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="liquid-bg noise relative isolate overflow-hidden section-screen">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bg via-bg/40 to-bg" aria-hidden />
-      <div className="container-x relative grid gap-14 lg:grid-cols-[1fr_1.1fr]">
+      <div className="container-x relative grid items-center gap-8 lg:gap-14 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
-          <p className="eyebrow mb-5">
+          <p className="eyebrow mb-3">
             <span className="text-signal">09</span> / Contact
           </p>
-          <h2 id="contact-title" className="display text-[clamp(2.5rem,7vw,5.5rem)] font-light">
+          <h2 id="contact-title" className="display text-[clamp(2.5rem,min(6vw,9svh),5.5rem)] font-light">
             Let&apos;s work <br className="hidden sm:block" />
             together<span className="text-accent">.</span>
           </h2>
-          <div className="mt-8 max-w-md space-y-4 text-muted">
+          <div className="mt-6 max-w-md space-y-3 text-muted">
             {contact.description.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
 
-          <ul className="mt-10 space-y-4">
+          <ul className="mt-6 space-y-3">
             <li>
               <a href={`mailto:${profile.email}`} className="group inline-flex items-center gap-4">
                 <span className="grid size-11 place-items-center rounded-full border border-line-strong transition-colors group-hover:border-signal group-hover:text-signal">
@@ -163,7 +163,7 @@ export function Contact() {
               </span>
             </li>
           </ul>
-          <div className="mt-8 flex gap-3">
+          <div className="mt-6 flex gap-3">
             <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors hover:border-signal hover:text-signal">
               <GitHubIcon className="size-4" /> GitHub
             </a>
@@ -174,7 +174,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <form onSubmit={onSubmit} noValidate className="glass rounded-[26px] p-6 sm:p-8" aria-labelledby="contact-form-title">
+          <form onSubmit={onSubmit} noValidate className="glass rounded-[26px] p-5 sm:p-7" aria-labelledby="contact-form-title">
             <h3 id="contact-form-title" className="font-display text-xl uppercase tracking-tight">Send a message</h3>
             <p className="mt-1 text-sm text-muted">All fields are required.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">

@@ -6,17 +6,18 @@ type Props = {
   title: React.ReactNode;
   aside?: React.ReactNode;
   id?: string;
+  spacious?: boolean;
 };
 
 /** Section header pattern from the reference: mono index label, oversized uppercase title, aside note with a divider. */
-export function SectionHeading({ index, label, title, aside, id }: Props) {
+export function SectionHeading({ index, label, title, aside, id, spacious }: Props) {
   return (
-    <Reveal className="mb-12 grid gap-6 md:mb-16 md:grid-cols-[1fr_auto] md:items-end">
+    <Reveal className={`grid md:grid-cols-[1fr_auto] md:items-end ${spacious ? "mb-12 gap-6 md:mb-16" : "mb-6 gap-3 md:mb-8"}`}>
       <div>
-        <p className="eyebrow mb-5">
+        <p className={`eyebrow ${spacious ? "mb-5" : "mb-3"}`}>
           <span className="text-signal">{index}</span> / {label}
         </p>
-        <h2 id={id} className="display text-[clamp(2.25rem,6vw,4.75rem)] font-light">
+        <h2 id={id} className={`display font-light ${spacious ? "text-[clamp(2.25rem,6vw,4.75rem)]" : "section-title"}`}>
           {title}
         </h2>
       </div>

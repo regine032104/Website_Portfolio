@@ -24,7 +24,11 @@ export const profile = {
   /** Shown with the owner's permission (given 2026-12-12). */
   phone: { display: "+63 994 420 6922", href: "tel:+639944206922" },
   photo: "/images/regine-javier.webp",
+  /** "hover" shows the photo until greeted. "photo" and "avatar" keep one visual. */
+  heroVisual: "hover",
   portrait: "/images/regine-javier-portrait.webp",
+  portraitHair: "/images/regine-javier-smile-full.webp",
+  avatar: "/images/regine-javier-avatar.webp",
   availability: "Open to IT internship / OJT opportunities",
   links: {
     github: "https://github.com/regine032104",
@@ -59,13 +63,14 @@ export const site = {
 };
 
 export const navLinks = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "education", label: "Education" },
-  { id: "achievements", label: "Achievements" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", index: "01" },
+  { id: "about", label: "About", index: "02" },
+  { id: "skills", label: "Skills", index: "04" },
+  { id: "projects", label: "Projects", index: "05" },
+  { id: "education", label: "Education", index: "06" },
+  { id: "achievements", label: "Achievements", index: "07" },
+  { id: "cv", label: "CV", index: "08" },
+  { id: "contact", label: "Contact", index: "09" },
 ] as const;
 
 export const about = {

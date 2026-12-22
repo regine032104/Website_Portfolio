@@ -15,9 +15,10 @@ export function Projects({ meta = {}, children }: { meta?: Record<string, RepoMe
   const threeCols = regularCount >= 3;
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative border-b border-line py-24 md:py-32">
+    <section id="projects" aria-labelledby="projects-title" className="relative border-b border-line pt-24 md:pt-32">
       <div className="container-x">
         <SectionHeading
+          spacious
           index="05"
           label="Work"
           id="projects-title"

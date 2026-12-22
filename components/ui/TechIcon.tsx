@@ -38,7 +38,9 @@ function saturation(hex: string) {
 function brandStyle(hex: string): CSSProperties {
   const l = luminance(hex);
   const base = `#${hex}`;
-  const light = l > 0.45 ? `color-mix(in oklab, ${base}, black 30%)` : base;
+  // Mixing with black in linear RGB caps luminance for 3:1 contrast on light skill chips.
+  const limit = 0.2;
+  const light = l > limit ? `color-mix(in srgb-linear, ${base} ${Math.floor((100 * limit) / l)}%, black)` : base;
   const dark = l >= 0.09 ? base : saturation(hex) < 0.15 ? "var(--fg)" : `color-mix(in oklab, ${base}, white 50%)`;
   return { "--tc-l": light, "--tc-d": dark } as CSSProperties;
 }

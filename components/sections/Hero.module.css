@@ -1,89 +1,312 @@
-.portrait {
-  --studio: radial-gradient(ellipse at 65% 42%, #f5fcff 2%, #b2d9ff 45%, #72adff 100%);
-  --rim: #f4fbff;
-  --glow: #247dff;
+.hero {
+  min-height: calc(100svh - 2rem);
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.layout {
+  --gap: clamp(0.75rem, 2svh, 1.5rem);
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "brand brand"
+    "title portrait"
+    "metrics metrics"
+    "intro intro";
+  align-items: center;
+  align-content: center;
+  row-gap: var(--gap);
+  padding-block: 1rem;
+}
+
+.brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title { grid-area: title; }
+.name { font-size: clamp(2.25rem, 13vw, 5rem); }
+
+.intro {
+  grid-area: intro;
+  display: grid;
+  gap: var(--gap);
+}
+
+/* The numbered strip still lists every focus area on smaller screens. */
+.chips { display: none; }
+
+.actions, .socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.socials { flex-basis: 100%; }
+
+.composition {
+  display: contents;
   --glass: rgb(248 252 255 / 0.82);
 }
 
-:global(.dark) .portrait {
-  --studio: radial-gradient(ellipse at 60% 49%, #ff4053, #b00c23 44%, #3a0611 76%, #170b10);
-  --rim: rgb(255 145 153 / 0.5);
-  --glow: #ff203b;
+:global(.dark) .composition {
   --glass: rgb(19 13 17 / 0.82);
 }
 
-.frame {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 28px;
-  border: 1px solid var(--rim);
-  background: var(--studio);
-  box-shadow: var(--shadow), inset 0 0 24px rgb(255 255 255 / 0.12);
-}
-
-.orbit {
-  position: absolute;
-  width: 87%;
+.portrait {
+  grid-area: portrait;
+  position: relative;
+  width: min(100%, max(9rem, 24svh));
+  justify-self: center;
   aspect-ratio: 1;
-  left: 6.5%;
-  top: 8%;
-  border: 1px solid var(--rim);
-  border-radius: 50%;
-  box-shadow: 0 0 0 14px rgb(255 255 255 / 0.08), 0 0 60px var(--glow);
 }
 
-.orbit::after {
-  content: "";
-  position: absolute;
-  top: 14.65%;
-  right: 14.65%;
-  translate: 50% -50%;
-  width: 9px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 10px white, 0 0 20px var(--glow);
-}
-
-.frame img {
-  filter: drop-shadow(4px 2px 5px var(--glow));
-  transform-origin: 50% 72%;
-}
-
-.frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.2), transparent 65%);
-  transform: translateX(-100%);
-  pointer-events: none;
+.metrics {
+  grid-area: metrics;
+  display: flex;
+  gap: 0.75rem;
 }
 
 .readout {
+  pointer-events: none;
   box-shadow: var(--shadow);
+  border-radius: 1rem;
+}
+
+@media (width < 64rem) {
+  .layout { max-width: 40rem; }
+
+  .readout {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .readout:last-child { flex: 1; }
+  .portrait .cutout { width: 100%; left: 0; }
+  .portrait .bubble { top: -1.75rem; }
+}
+
+@media (width < 40rem) {
+  .layout { --gap: clamp(0.625rem, 6svh - 2.125rem, 1.25rem); }
+
+  .actions {
+    gap: 0.65rem 0.5rem;
+    justify-content: space-between;
+  }
+
+  .actions > a {
+    padding: 0.5rem;
+    gap: 0.5rem;
+    letter-spacing: 0.08em;
+    min-height: 2.75rem;
+  }
+
+  .actions > a:first-child, .actions > a[download] {
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .actions > a[href="#contact"] { padding-inline: 0; }
+  .socials { flex-basis: auto; gap: 0.5rem; }
+}
+
+@media (width >= 64rem) {
+  .layout {
+    grid-template-columns: 7fr 5fr;
+    grid-template-areas:
+      "brand portrait"
+      "title portrait"
+      "intro portrait";
+    column-gap: 2rem;
+  }
+
+  .name { font-size: clamp(4rem, min(8vw, 12svh), 6.75rem); }
+  .actions { row-gap: var(--gap); }
+
+  .composition {
+    grid-area: portrait;
+    display: block;
+    position: relative;
+    justify-self: center;
+    width: min(94%, clamp(20rem, 56svh, 28rem));
+  }
+
+  .portrait { width: 100%; aspect-ratio: 4 / 5; }
+}
+
+@media (width >= 75rem) and (height >= 54rem) {
+  .chips { display: flex; }
+  .brand { flex-direction: column; align-items: start; }
+}
+
+/* Both cutouts use square artwork inside the same responsive hero space. */
+.cutout {
+  position: absolute;
+  left: -6%;
+  bottom: 0;
+  width: 112%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  mask-image: linear-gradient(black 80%, transparent);
+}
+
+.cutout[data-hidden="true"] {
+  opacity: 0;
+}
+
+.photo,
+.sheen,
+.avatar,
+.hand {
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  /* The photo has a larger face and more air above the hair than the avatar.
+     Align their eyes and shoulders inside the shared square without stretching. */
+  inset: -4% auto auto 5.5%;
+  width: 86%;
+  aspect-ratio: 1;
+  mask-image: linear-gradient(black 80%, transparent);
+  transform-origin: 50% 32%;
+}
+
+/* Both cutouts share the same crop. Keep the real face visible through
+   the fuller hair layer and feather the join inside the hair. */
+.hair {
+  display: none;
+}
+
+@supports (mask-image: radial-gradient(transparent, black)) {
+  .hair {
+    display: block;
+    mask-image: radial-gradient(ellipse 17.5% 23.5% at 50% 37%, transparent 100%, black 109%);
+  }
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Use the shorter photo's shoulder line for both layers during a swap.
+   The avatar's raised hand stays above the fade. */
+.avatar[data-mode="hover"] {
+  isolation: isolate;
+}
+
+.avatar[data-mode="hover"] .cutout {
+  mask-image: linear-gradient(black 65%, transparent 80.5%);
+}
+
+/* Add the two complementary opacities within the portrait, so the page
+   background doesn't flash through the face halfway through the fade. */
+.avatar[data-mode="hover"] .cutout + .cutout {
+  mix-blend-mode: plus-lighter;
+}
+
+.avatar[data-mode="hover"] .photo {
+  /* Register the two eye lines before blending the transparent layers. */
+  inset: -2.5% auto auto 6.7%;
+  width: 83%;
+  mask-image: none;
+  /* Match the avatar's warmer skin tones and softer blacks. */
+  filter: contrast(0.93) brightness(1.05) saturate(1.38) hue-rotate(4deg);
+}
+
+@media (width < 64rem) {
+  .avatar[data-mode="hover"] .bubble { top: -2.125rem; }
+}
+
+/* Split the same transparent asset at the wrist. The small overlap keeps
+   the hand joined to the cuff at both extremes of the wave. */
+.body {
+  clip-path: polygon(0 0, 70.6% 0, 70.6% 46%, 76.2% 57.4%, 100% 57.4%, 100% 100%, 0 100%);
+}
+
+.hand {
+  background-size: 100% 100%;
+  clip-path: polygon(70.6% 0, 100% 0, 100% 58.7%, 76.2% 58.7%, 70.6% 46%);
+  transform-origin: 81.3% 58%;
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.65em 1.05em;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25em 1.25em 1.25em 0.25em;
+  background: var(--bg-elev);
+  color: var(--fg);
+  box-shadow: var(--surface-shadow);
+  font: 500 clamp(0.9rem, 1.4vw, 1.125rem) / 1.35 var(--font-display);
+  white-space: nowrap;
+}
+
+.bubble[data-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .frame img, .orbit, .readout {
+  .avatar[data-mode="hover"] .cutout {
+    transition: opacity 480ms cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  .photo, .readout {
     transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), translate 650ms ease;
   }
 
-  .portrait:is(:hover, :active) .frame img {
-    transform: scale(1.065);
+  .portrait:is(:hover, :active) > .cutout .photo {
+    transform: scale(1.015);
   }
 
-  .portrait:is(:hover, :active) .orbit {
-    transform: rotate(52deg) scale(1.08);
+  .sheen {
+    mask-size: 100% 100%;
+    background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.08), transparent 60%) 100% 0 / 300% 100%;
   }
 
-  .portrait:is(:hover, :active) .readout {
+  .portrait:is(:hover, :active) > .cutout .sheen {
+    background-position: 0 0;
+    transition: background-position 950ms ease-in-out;
+  }
+
+  .composition:has(.portrait:is(:hover, :active) > .cutout .photo) .readout {
     translate: 0 -7px;
   }
 
-  .portrait:is(:hover, :active) .frame::after {
-    transform: translateX(100%);
-    transition: transform 950ms ease-in-out;
+  .hand[data-waving="true"] {
+    animation: wave 1s ease-in-out;
   }
+
+  .bubble {
+    transition: opacity 220ms ease, translate 220ms ease;
+  }
+
+  .bubble[data-hidden="true"] {
+    translate: 0 5px;
+  }
+
+  .avatar[data-mode="hover"] .bubble[data-hidden="false"] {
+    transition-delay: 180ms;
+  }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(9deg); }
+  60% { transform: rotate(-7deg); }
+  80% { transform: rotate(4deg); }
 }

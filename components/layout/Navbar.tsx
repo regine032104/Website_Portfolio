@@ -100,7 +100,7 @@ export function Navbar() {
                 href={href(l.id)}
                 aria-current={onHome && active === l.id ? "true" : undefined}
                 className={cn(
-                  "relative rounded-full px-2 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] transition-colors xl:px-3 xl:tracking-[0.16em]",
+                  "relative rounded-full px-1.5 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] transition-colors xl:px-3 xl:tracking-[0.16em]",
                   onHome && active === l.id ? "text-fg" : "text-muted hover:text-fg",
                 )}
               >
@@ -156,7 +156,7 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-light uppercase"
                   >
-                    <span className="font-mono text-xs text-signal">0{i + 1}</span>
+                    <span className="font-mono text-xs text-signal">{l.index}</span>
                     {l.label}
                   </a>
                 </motion.li>
