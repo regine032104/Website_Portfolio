@@ -162,7 +162,6 @@ export const technicalSkills: SkillGroup[] = [
       { name: "Usability Evaluation" },
       { name: "Issue Identification and Reporting" },
       { name: "System Testing" },
-      { name: "ZAP", icon: "zap" },
     ],
   },
   {

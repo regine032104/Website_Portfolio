@@ -1,7 +1,7 @@
 import {
   siCss, siDocker, siElectron, siExpo, siFastapi, siGit, siGithub, siGooglechrome, siHtml5, siJavascript, siLaravel,
   siMysql, siNextdotjs, siNodedotjs, siNpm, siOpencv, siPhp, siPostgresql, siPython, siReact, siReactrouter, siRender,
-  siRust, siSqlite, siSupabase, siTailwindcss, siTidb, siTypescript, siUltralytics, siVercel, siVite, siZap,
+  siRust, siSqlite, siSupabase, siTailwindcss, siTidb, siTypescript, siUltralytics, siVercel, siVite,
 } from "simple-icons";
 import type { CSSProperties } from "react";
 import { Code2, Database, Wrench } from "lucide-react";
@@ -14,7 +14,7 @@ const icons: Record<string, SimpleIcon> = {
   nextdotjs: siNextdotjs, nodedotjs: siNodedotjs, npm: siNpm, opencv: siOpencv, php: siPhp, postgresql: siPostgresql,
   python: siPython, react: siReact, reactrouter: siReactrouter, render: siRender, rust: siRust, sqlite: siSqlite, supabase: siSupabase,
   tailwindcss: siTailwindcss, tidb: siTidb, typescript: siTypescript, ultralytics: siUltralytics, vercel: siVercel,
-  vite: siVite, zap: siZap,
+  vite: siVite,
 };
 
 function luminance(hex: string) {
