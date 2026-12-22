@@ -11,5 +11,5 @@
     <circle cx="48" cy="21" r="3"/><circle cx="48" cy="28" r="3"/><circle cx="48" cy="35" r="3"/><circle cx="48" cy="42" r="3"/>
     <circle cx="38" cy="44" r="3"/><circle cx="43" cy="50" r="3"/>
   </g>
-  <circle cx="54" cy="50" r="3.2" fill="#e3f264"/>
+  <circle cx="54" cy="50" r="3.2" fill="#ff5964"/>
 </svg>

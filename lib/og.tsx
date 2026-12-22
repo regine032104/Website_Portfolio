@@ -40,7 +40,7 @@ export function OgCard({ eyebrow, title, subtitle }: { eyebrow: string; title: s
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <Monogram />
-        <div style={{ display: "flex", fontSize: 20, letterSpacing: 6, color: "#e3f264", textTransform: "uppercase" }}>{eyebrow}</div>
+        <div style={{ display: "flex", fontSize: 20, letterSpacing: 6, color: "#ff5964", textTransform: "uppercase" }}>{eyebrow}</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 84, lineHeight: 1, letterSpacing: -2, textTransform: "uppercase" }}>{title}</div>

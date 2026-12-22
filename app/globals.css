@@ -2,44 +2,30 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ------------------------------------------------------------------
-   Design tokens
-   Dark mode follows the reference: near-black canvas, hairline grid,
-   signal red for primary actions, chartreuse for outlines/highlights.
-------------------------------------------------------------------- */
-/* Light mode: "paper & ink". Warm paper canvas, white raised cards with soft
-   layered shadows, ink-black primary buttons with a chartreuse chip, and a
-   fresh lime ink (readable on paper) in place of the dark theme's chartreuse. */
+/* Blue glass in light mode, red on charcoal in dark mode. */
 :root {
-  --bg: #f3f2ee;
-  --bg-elev: #ffffff;
-  --bg-sunken: #eae9e4;
-  --fg: #0d0d0f;
-  --fg-soft: #26262b;
-  --muted: #55555d;
-  --line: rgb(13 13 15 / 0.1);
-  --line-strong: rgb(13 13 15 / 0.2);
-  --accent: #e5352a;
-  --accent-ink: #b5241b;
+  --bg: #eff6ff;
+  --bg-elev: #f9fcff;
+  --bg-sunken: #dceaff;
+  --fg: #0c204a;
+  --fg-soft: #233e67;
+  --muted: #415979;
+  --line: rgb(27 80 159 / 0.14);
+  --line-strong: rgb(27 80 159 / 0.3);
+  --accent: #165ce5;
+  --accent-ink: #1044b8;
   --accent-fg: #ffffff;
-  --signal: #4a7300;
-  --signal-soft: rgb(74 115 0 / 0.09);
-  --signal-fill: #d6ef3f;
-  --glass: rgb(255 255 255 / 0.68);
-  --glass-line: rgb(255 255 255 / 0.9);
-  --shadow: 0 2px 4px rgb(13 13 15 / 0.03), 0 28px 56px -28px rgb(13 13 15 / 0.28);
-  --surface: #ffffff;
-  --surface-shadow: 0 1px 2px rgb(13 13 15 / 0.04), 0 10px 28px -16px rgb(13 13 15 / 0.14);
-  --portrait-edge: #e8d2ca;
-
-  --btn-signal-border: var(--fg);
-  --btn-signal-bg: var(--fg);
-  --btn-signal-fg: var(--bg);
-  --btn-signal-hover-bg: var(--accent);
-  --btn-signal-hover-fg: #ffffff;
-  --btn-signal-chip-bg: var(--signal-fill);
-  --btn-signal-chip-fg: #0d0d0f;
-  --btn-signal-chip-border: transparent;
+  --signal: #1252ce;
+  --signal-soft: rgb(22 92 229 / 0.09);
+  --glass: rgb(255 255 255 / 0.64);
+  --glass-line: rgb(255 255 255 / 0.85);
+  --shadow: 0 28px 56px -26px rgb(22 78 177 / 0.34);
+  --surface: rgb(255 255 255 / 0.57);
+  --surface-shadow: inset 0 1px 0 white, 0 12px 30px -18px rgb(39 98 188 / 0.3);
+  --btn-signal-bg: var(--accent);
+  --btn-signal-fg: white;
+  --btn-signal-hover-bg: var(--accent-ink);
+  --btn-signal-hover-fg: white;
   color-scheme: light;
 }
 
@@ -52,27 +38,20 @@
   --muted: #9a9aa2;
   --line: rgb(255 255 255 / 0.1);
   --line-strong: rgb(255 255 255 / 0.22);
-  --accent: #ff3d30;
-  --accent-ink: #ff6a5f;
+  --accent: #ff3946;
+  --accent-ink: #ff8087;
   --accent-fg: #0b0b0c;
-  --signal: #e3f264;
-  --signal-soft: rgb(227 242 100 / 0.1);
-  --signal-fill: #e3f264;
+  --signal: #ff5964;
+  --signal-soft: rgb(255 57 70 / 0.11);
   --glass: rgb(255 255 255 / 0.035);
   --glass-line: rgb(255 255 255 / 0.12);
   --shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
   --surface: transparent;
   --surface-shadow: none;
-  --portrait-edge: #3a0b08;
-
-  --btn-signal-border: var(--signal);
   --btn-signal-bg: transparent;
   --btn-signal-fg: var(--fg);
   --btn-signal-hover-bg: var(--signal);
   --btn-signal-hover-fg: var(--bg);
-  --btn-signal-chip-bg: transparent;
-  --btn-signal-chip-fg: currentColor;
-  --btn-signal-chip-border: rgb(227 242 100 / 0.6);
   color-scheme: dark;
 }
 
@@ -90,7 +69,6 @@
   --color-accent-fg: var(--accent-fg);
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
-  --color-signal-fill: var(--signal-fill);
   --color-glass: var(--glass);
   --color-glass-line: var(--glass-line);
 
@@ -99,17 +77,12 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
-  --animate-scan: scan 6s linear infinite;
   --animate-marquee: marquee 40s linear infinite;
 }
 
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.35; transform: scale(0.8); }
-}
-@keyframes scan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
 }
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -197,15 +170,13 @@ body {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
-/* Raised card: white with a soft shadow on paper, transparent hairline card in dark mode. */
 @utility surface {
   background-color: var(--surface);
   box-shadow: var(--surface-shadow);
 }
 
-/* Primary outline button: ink pill + chartreuse chip in light mode, chartreuse outline in dark mode. */
 @utility btn-signal {
-  border: 1px solid var(--btn-signal-border);
+  border: 1px solid var(--accent);
   background-color: var(--btn-signal-bg);
   color: var(--btn-signal-fg);
   &:hover {
@@ -214,9 +185,8 @@ body {
     color: var(--btn-signal-hover-fg);
   }
   & .btn-icon {
-    border-color: var(--btn-signal-chip-border);
-    background-color: var(--btn-signal-chip-bg);
-    color: var(--btn-signal-chip-fg);
+    border-color: color-mix(in srgb, currentColor 45%, transparent);
+    background-color: rgb(255 255 255 / 0.1);
   }
 }
 
@@ -233,28 +203,34 @@ body {
   }
 }
 
-/* Liquid red/black backdrop inspired by the reference's third section. */
+/* Light catches the translucent cards as the page scrolls. */
+:root:not(.dark) body {
+  background-image: radial-gradient(ellipse at 10% 70%, #dcecff, transparent 54%),
+    radial-gradient(ellipse at 90% 35%, #c8dfff, transparent 55%);
+  background-attachment: fixed;
+}
+
+:root:not(.dark) .surface {
+  backdrop-filter: blur(16px);
+}
+
 .liquid-bg {
   background:
-    radial-gradient(60% 50% at 85% 20%, rgb(255 61 48 / 0.0) 0%, transparent 60%),
-    radial-gradient(45% 40% at 15% 85%, rgb(255 61 48 / 0.7) 0%, transparent 70%),
-    radial-gradient(35% 30% at 70% 65%, rgb(255 61 48 / 0.35) 0%, transparent 70%),
+    radial-gradient(45% 40% at 15% 85%, rgb(236 17 37 / 0.55), transparent 70%),
+    radial-gradient(35% 30% at 70% 65%, rgb(236 17 37 / 0.25), transparent 70%),
     radial-gradient(70% 60% at 90% 90%, rgb(255 255 255 / 0.06) 0%, transparent 60%),
     conic-gradient(from 210deg at 70% 40%, #0b0b0d, #1c1c20, #070708, #26262b, #0b0b0d);
 }
 :root:not(.dark) .liquid-bg {
   background:
-    radial-gradient(42% 46% at 10% 92%, rgb(229 53 42 / 0.5) 0%, transparent 70%),
-    radial-gradient(34% 34% at 68% 70%, rgb(229 53 42 / 0.28) 0%, transparent 70%),
-    radial-gradient(30% 34% at 92% 8%, rgb(214 239 63 / 0.45) 0%, transparent 70%),
-    radial-gradient(70% 60% at 50% 30%, rgb(255 255 255 / 0.75) 0%, transparent 65%),
-    conic-gradient(from 210deg at 70% 40%, #ebe9e3, #f8f7f3, #e3e1da, #f3f2ee, #ebe9e3);
+    radial-gradient(ellipse at 12% 65%, #9fc9ff, transparent 45%),
+    radial-gradient(ellipse at 90% 42%, #b7ddff, transparent 48%),
+    linear-gradient(130deg, var(--bg), white, #d3e5ff);
 }
 :root:not(.dark) .glass {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 18px 40px -24px rgb(13 13 15 / 0.25);
+  box-shadow: inset 0 1px 0 white, 0 16px 40px -20px rgb(17 72 157 / 0.32);
 }
 
-/* A thin chartreuse light streak (reference: diagonal yellow line). */
 .signal-streak {
   background: linear-gradient(100deg, transparent 0%, transparent 45%, var(--signal) 50%, transparent 55%, transparent 100%);
   filter: blur(0.5px);

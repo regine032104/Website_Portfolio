@@ -1,6 +1,6 @@
 import type { ServiceKey } from "@/content/portfolio";
 
-/** Dot-built glyphs used on the glass cards (reference section 03). Chartreuse dots mark the focal point. */
+/** Dot-built glyphs used on the glass cards. */
 export function DotGlyph({ kind, className = "size-14" }: { kind: ServiceKey; className?: string }) {
   if (kind === "pm") {
     return (

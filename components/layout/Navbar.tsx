@@ -34,7 +34,7 @@ export function Navbar() {
       let current: string = navLinks[0].id;
       for (const l of navLinks) {
         const el = document.getElementById(l.id);
-        if (el && el.getBoundingClientRect().top <= line) current = l.id;
+        if (el?.getClientRects().length && el.getBoundingClientRect().top <= line) current = l.id;
       }
       // At the very bottom, the last section is the one being read.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = navLinks[navLinks.length - 1].id;
@@ -44,9 +44,13 @@ export function Navbar() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
+    // Streaming the hero and project list can move sections without a scroll.
+    const observer = new ResizeObserver(onScroll);
+    observer.observe(document.body);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
@@ -72,17 +76,19 @@ export function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent",
+        scrolled || open
+          ? "border-b border-line bg-bg/80 backdrop-blur-xl"
+          : "border-b border-white/70 bg-white/35 backdrop-blur-xl dark:border-transparent dark:bg-transparent dark:backdrop-blur-none",
       )}
     >
-      <nav aria-label="Main" className="container-x flex h-16 items-center gap-6 md:h-[4.5rem]">
+      <nav aria-label="Main" className="container-x flex h-16 items-center gap-3 md:h-[4.5rem] xl:gap-6">
         <Link href="/" className="group flex items-center gap-3" aria-label={`${profile.name} — home`} onClick={() => setOpen(false)}>
-          <span className="grid size-8 grid-cols-3 gap-[3px] p-1" aria-hidden>
+          <span className="grid size-8 shrink-0 grid-cols-3 gap-[3px] p-1" aria-hidden>
             {[1, 1, 0, 1, 0, 1, 1, 1, 1].map((on, i) => (
               <span key={i} className={cn("rounded-full transition-colors", on ? "bg-fg group-hover:bg-signal" : "bg-line-strong")} />
             ))}
           </span>
-          <span className="font-display text-[0.95rem] font-medium uppercase tracking-[0.18em]">{profile.name}</span>
+          <span className="whitespace-nowrap font-display text-xs font-medium uppercase tracking-[0.14em] min-[360px]:text-[0.95rem] xl:tracking-[0.18em]">{profile.name}</span>
         </Link>
 
         <span className="hidden h-6 w-px bg-line lg:block" aria-hidden />
@@ -94,7 +100,7 @@ export function Navbar() {
                 href={href(l.id)}
                 aria-current={onHome && active === l.id ? "true" : undefined}
                 className={cn(
-                  "relative rounded-full px-3 py-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] transition-colors",
+                  "relative rounded-full px-2 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] transition-colors xl:px-3 xl:tracking-[0.16em]",
                   onHome && active === l.id ? "text-fg" : "text-muted hover:text-fg",
                 )}
               >

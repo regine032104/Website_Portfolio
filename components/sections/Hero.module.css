@@ -1,0 +1,89 @@
+.portrait {
+  --studio: radial-gradient(ellipse at 65% 42%, #f5fcff 2%, #b2d9ff 45%, #72adff 100%);
+  --rim: #f4fbff;
+  --glow: #247dff;
+  --glass: rgb(248 252 255 / 0.82);
+}
+
+:global(.dark) .portrait {
+  --studio: radial-gradient(ellipse at 60% 49%, #ff4053, #b00c23 44%, #3a0611 76%, #170b10);
+  --rim: rgb(255 145 153 / 0.5);
+  --glow: #ff203b;
+  --glass: rgb(19 13 17 / 0.82);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  border: 1px solid var(--rim);
+  background: var(--studio);
+  box-shadow: var(--shadow), inset 0 0 24px rgb(255 255 255 / 0.12);
+}
+
+.orbit {
+  position: absolute;
+  width: 87%;
+  aspect-ratio: 1;
+  left: 6.5%;
+  top: 8%;
+  border: 1px solid var(--rim);
+  border-radius: 50%;
+  box-shadow: 0 0 0 14px rgb(255 255 255 / 0.08), 0 0 60px var(--glow);
+}
+
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: 14.65%;
+  right: 14.65%;
+  translate: 50% -50%;
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px white, 0 0 20px var(--glow);
+}
+
+.frame img {
+  filter: drop-shadow(4px 2px 5px var(--glow));
+  transform-origin: 50% 72%;
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.2), transparent 65%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.readout {
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame img, .orbit, .readout {
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), translate 650ms ease;
+  }
+
+  .portrait:is(:hover, :active) .frame img {
+    transform: scale(1.065);
+  }
+
+  .portrait:is(:hover, :active) .orbit {
+    transform: rotate(52deg) scale(1.08);
+  }
+
+  .portrait:is(:hover, :active) .readout {
+    translate: 0 -7px;
+  }
+
+  .portrait:is(:hover, :active) .frame::after {
+    transform: translateX(100%);
+    transition: transform 950ms ease-in-out;
+  }
+}

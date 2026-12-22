@@ -6,7 +6,7 @@ Personal portfolio of **Regine Javier**, BS Information Technology student at th
 
 [View the live portfolio on Vercel](https://website-portfolio-lac-pi.vercel.app/)
 
-The visual direction is a dark, technical "signal" interface — dot-matrix monogram, hairline grids, glass cards, signal red and chartreuse accents — with a full light mode.
+The portfolio pairs a dot-matrix monogram and hairline grids with red accents in dark mode and frosted blue glass in light mode. The portrait animation respects reduced-motion preferences.
 
 ## Features
 

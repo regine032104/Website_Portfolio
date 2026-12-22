@@ -24,6 +24,7 @@ export const profile = {
   /** Shown with the owner's permission (given 2026-12-12). */
   phone: { display: "+63 994 420 6922", href: "tel:+639944206922" },
   photo: "/images/regine-javier.webp",
+  portrait: "/images/regine-javier-portrait.webp",
   availability: "Open to IT internship / OJT opportunities",
   links: {
     github: "https://github.com/regine032104",

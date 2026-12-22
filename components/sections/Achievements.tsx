@@ -103,7 +103,7 @@ export function Achievements() {
               )
             ) : null}
             <div className="w-full max-w-xl rounded-2xl border border-white/15 bg-white/5 p-6">
-              <p className="font-mono text-xs tracking-[0.08em] text-[#e3f264]">{open.date}</p>
+              <p className="font-mono text-xs tracking-[0.08em] text-blue-300 dark:text-signal">{open.date}</p>
               <h4 className="mt-2 font-display text-2xl leading-snug">{open.title}</h4>
               <dl className="mt-5 grid gap-3 text-sm">
                 <div className="flex justify-between gap-6 border-t border-white/10 pt-3">
