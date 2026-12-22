@@ -1,7 +1,7 @@
 import {
   siCss, siDocker, siElectron, siExpo, siFastapi, siGit, siGithub, siGooglechrome, siHtml5, siJavascript, siLaravel,
   siMysql, siNextdotjs, siNodedotjs, siNpm, siOpencv, siPhp, siPostgresql, siPython, siReact, siReactrouter, siRender,
-  siSqlite, siSupabase, siTailwindcss, siTidb, siTypescript, siUltralytics, siVercel, siVite, siZap,
+  siRust, siSqlite, siSupabase, siTailwindcss, siTidb, siTypescript, siUltralytics, siVercel, siVite, siZap,
 } from "simple-icons";
 import type { CSSProperties } from "react";
 import { Code2, Database, Wrench } from "lucide-react";
@@ -12,7 +12,7 @@ const icons: Record<string, SimpleIcon> = {
   css: siCss, docker: siDocker, electron: siElectron, expo: siExpo, fastapi: siFastapi, git: siGit, github: siGithub,
   devtools: siGooglechrome, html5: siHtml5, javascript: siJavascript, laravel: siLaravel, mysql: siMysql,
   nextdotjs: siNextdotjs, nodedotjs: siNodedotjs, npm: siNpm, opencv: siOpencv, php: siPhp, postgresql: siPostgresql,
-  python: siPython, react: siReact, reactrouter: siReactrouter, render: siRender, sqlite: siSqlite, supabase: siSupabase,
+  python: siPython, react: siReact, reactrouter: siReactrouter, render: siRender, rust: siRust, sqlite: siSqlite, supabase: siSupabase,
   tailwindcss: siTailwindcss, tidb: siTidb, typescript: siTypescript, ultralytics: siUltralytics, vercel: siVercel,
   vite: siVite, zap: siZap,
 };
@@ -80,7 +80,7 @@ export function TechIcon({ name, className = "size-4", colored = false }: { name
 export function techKey(name: string): string | undefined {
   const map: Record<string, string> = {
     React: "react", "React Native": "react", TypeScript: "typescript", JavaScript: "javascript", "Tailwind CSS": "tailwindcss",
-    Vite: "vite", Electron: "electron", Python: "python", FastAPI: "fastapi", PostgreSQL: "postgresql", SQLite: "sqlite",
+    Vite: "vite", Electron: "electron", Python: "python", Rust: "rust", FastAPI: "fastapi", PostgreSQL: "postgresql", SQLite: "sqlite",
     OpenCV: "opencv", YOLO11: "ultralytics", Docker: "docker", "React Router": "reactrouter", PHP: "php", Laravel: "laravel",
     MySQL: "mysql", "Next.js": "nextdotjs", Expo: "expo", Supabase: "supabase", "TiDB Cloud": "tidb", Vercel: "vercel",
     Render: "render", "Node.js": "nodedotjs", HTML5: "html5", CSS3: "css", Git: "git", GitHub: "github", npm: "npm",

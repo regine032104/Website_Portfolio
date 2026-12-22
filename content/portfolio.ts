@@ -545,9 +545,58 @@ export const projects: Project[] = [
     ],
     accent: "#7a2e45",
   },
+  {
+    slug: "cohivra",
+    number: "04",
+    name: "Cohivra",
+    shortName: "Cohivra",
+    category: "Personal Web & Mobile Project",
+    filters: ["Personal", "Web Development", "Mobile Development"],
+    type: "Project Management and QA Tool",
+    repo: "https://github.com/regine032104/Cohivra",
+    repoName: "Cohivra",
+    live: { url: "https://cohivra.vercel.app/", label: "Live website" },
+    summary:
+      "Turn meeting action items into tasks or QA tickets, annotate screenshots and track fixes on web and mobile.",
+    overview: [
+      "I built Cohivra to keep project decisions, assigned work and bug reports together. When a team reviews a screen during a meeting, they can record the decision in the minutes, create a ticket and mark the exact issue on a screenshot.",
+    ],
+    purpose:
+      "Give project leads and testers a way to follow a request from the meeting where it came up to the task or ticket where someone resolves it.",
+    problem:
+      "When meeting notes, screenshots and task lists live in separate places, someone has to copy each request into a tracker. A developer may get the screenshot without the explanation, or the same request may get logged twice.",
+    solution:
+      "Cohivra converts an action item into a task or ticket and checks for duplicates. A ticket keeps the requested change, annotated screenshots, assignee and status together.",
+    features: [
+      "Task tables and a drag-and-drop board",
+      "QA tickets with screenshot markup",
+      "Meeting agendas, minutes and action items",
+      "Document templates and version history",
+      "View-only sharing links",
+      "Backup and restore across devices",
+    ],
+    featureDetails: [
+      { title: "Task tracking", text: "Assign work, set priorities and due dates, then update status on the web board or in the mobile list." },
+      { title: "Bug reports", text: "Mark up a screenshot, describe the requested fix and export the ticket with its images in a ZIP file." },
+      { title: "Meeting follow-up", text: "Record attendance and decisions, turn action items into assigned work and lock the approved minutes." },
+      { title: "Project documents", text: "Start from a template, recover an earlier draft and export the finished document as a PDF or Word file." },
+    ],
+    technologies: ["React", "TypeScript", "React Native", "Laravel", "Supabase", "Vite", "Expo", "Rust", "PostgreSQL"],
+    stack: [
+      { part: "Web app", tech: "React, TypeScript, Vite and React Router" },
+      { part: "Mobile app", tech: "React Native and Expo for Android and iOS" },
+      { part: "Backend", tech: "Laravel API with Rust for workspace validation and project reports" },
+      { part: "Data", tech: "Local device storage for personal work and Supabase PostgreSQL for online workspaces" },
+    ],
+    images: [
+      desk("/projects/cohivra-1.webp", "Cohivra home page with shortcuts to Projects, Tasks, Team Hub and QA tickets"),
+      phone("/projects/cohivra-mobile.webp", "Cohivra website on a phone with the four workspace shortcuts in a two-column grid"),
+    ],
+    accent: "#1255ce",
+  },
 ];
 
-export const projectFilters = ["All", "Academic", "Web Development", "Personal", "E-Commerce"];
+export const projectFilters = ["All", "Academic", "Web Development", "Mobile Development", "Personal", "E-Commerce"];
 
 export const education = [
   {
@@ -624,9 +673,6 @@ export const contact = {
 
 export const github = {
   username: "regine032104",
-  /**
-   * Repositories kept out of the "More on GitHub" list and the activity feed.
-   * Project-Management-Tool (Cohivra) has no public deployment, so it is not shown in the portfolio.
-   */
-  exclude: ["regine032104", "Project-Management-Tool"],
+  /** Repositories kept out of the "More on GitHub" list and the activity feed. */
+  exclude: ["regine032104"],
 };

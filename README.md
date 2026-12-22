@@ -125,6 +125,6 @@ npx vercel --prod
 
 ## Content sources
 
-Project information comes from each repository's README and documentation. Only projects with a live deployment are featured (TANAW, Promise, Whisk & Reverie); screenshots were captured from those deployments. No statistics, outcomes or testimonials are invented.
+Project information comes from each repository's README and documentation. TANAW, Promise, Whisk & Reverie and Cohivra all have live deployments. Screenshots were captured from those deployments. No statistics, outcomes or testimonials are invented.
 
 © Regine Javier. All rights reserved.
